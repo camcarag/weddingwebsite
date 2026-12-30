@@ -268,14 +268,14 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <details id="welcome-attire">
                 <summary>What to wear</summary>
                 <h5>Colorful Resort Chic</h5>
-                <p>Think bold colors, playful prints, breezy silhouettes, and unexpected details. Have fun with your favorite resort pieces and dress for a colorful evening by the sea.</p>
-                <p><strong>For the ladies</strong><br />Flowy dresses, vibrant separates, matching sets, and statement accessories.</p>
+                <p>Think bold colors, playful prints, and breezy silhouettes. Have fun with it!</p>
+                <p><strong>For the ladies</strong><br />Flowy dresses, matching sets, and statement accessories.</p>
                 <AttireMoodboard
                   board="resort"
                   src="/wedding/island-sundowner-moodboard.webp"
                   alt="Colorful Resort Chic outfit ideas with bright dresses, a printed shorts set, a palm-print skirt, woven bags and sunglasses"
                 />
-                <p><strong>For the gentlemen</strong><br />Colorful, embroidered, or printed short-sleeved shirts paired with relaxed trousers, loafers, or dress sandals.</p>
+                <p><strong>For the gentlemen</strong><br />Colorful or embroidered shirts, relaxed trousers, and loafers or dress sandals.</p>
                 <AttireMoodboard
                   board="shirts"
                   src="/wedding/island-sundowner-men.webp"
@@ -301,24 +301,23 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <details id="wedding-attire">
                 <summary>What to wear</summary>
                 <h5>Island Formal</h5>
-                <p>We’d love to see you dressed up for our wedding day, with a nod to our island setting.</p>
-                <p><strong>For the ladies</strong><br />We recommend elegant maxi dresses or gowns in light, flowing fabrics. An ankle-length hem will help keep your dress out of the sand.</p>
+                <p><strong>For the ladies</strong><br />Elegant maxi dresses or gowns in light, flowing fabrics. Ankle-length hems work best on the sand.</p>
                 <AttireMoodboard
                   board="formal"
                   src="/wedding/island-formal-women.webp"
                   alt="Women’s Island Formal outfit ideas with draped, pleated, and ruffled gowns in shades of blue, teal, green, yellow, coral, and fuchsia"
                 />
-                <p><strong>For the gentlemen</strong><br />A lightweight suit or a formal Barong Tagalog with tailored trousers. Ties are optional.</p>
+                <p><strong>For the gentlemen</strong><br />A lightweight suit or formal Barong Tagalog with tailored trousers. Ties optional.</p>
                 <AttireMoodboard
                   board="suits"
                   src="/wedding/island-formal-men.webp"
                   alt="Men’s Island Formal looks with pastel suits, an olive blazer with cream trousers, and embroidered Barong Tagalog shirts, including a close-up of landscape embroidery"
                 />
-                <p><strong>A note on footwear</strong><br />Our ceremony is in the garden and our reception is on the beach. We recommend block heels, wedges, or dressy flats. Feel free to bring sandals for dancing in the sand!</p>
+                <p><strong>A note on footwear</strong><br />We’ll be on grass and sand, so we recommend block heels, wedges, or dressy flats. Bring sandals for dancing!</p>
               </details>
               <details>
                 <summary>Hair and makeup appointments</summary>
-                <p>Our wedding coordinator, <strong>Events by Amanda Tirol</strong>, can help you book hair and makeup for the wedding day.</p>
+                <p>For hair and makeup appointments, contact our wedding coordinator, <strong>Events by Amanda Tirol</strong>.</p>
                 <p>Call <a href="tel:+639175396220">+63 917 539 6220</a> or <a href="tel:+639989885962">+63 998 988 5962</a> Monday–Friday, 10 AM–6 PM (Philippine time).</p>
               </details>
             </article>
@@ -326,7 +325,6 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="schedule-rsvp" id="rsvp">
             <Artwork file="Heart" />
             <h3>Will you be joining us?</h3>
-            <p>We’d love to celebrate with you in Boracay.</p>
             <details ref={rsvp} id="rsvp-details">
               <summary>
                 <span className="rsvp-cta">RSVP</span>
@@ -346,15 +344,15 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="travel-details">
             <section className="reservation-details" aria-labelledby="arrival-heading">
               <h3 id="arrival-heading">When to arrive</h3>
-              <p>We recommend arriving by <strong>Saturday, November 27</strong>, especially if you’re flying directly from the US, so you’ll have time to settle in before the Island Sundowner. Let us know if you’ll be there by Saturday! We may plan an optional activity for early arrivals. If you plan to arrive on <strong>Sunday, November 28</strong>, just allow time for the drive and boat ride from Caticlan. Check-in at Shangri-La starts at <strong>2 PM</strong>, and the Island Sundowner begins at <strong>4:30 PM at Discovery Shores</strong>.</p>
+              <p>We recommend arriving by <strong>Saturday, November 27</strong>, to settle in before the festivities. Let us know if you’re coming early. We may plan a little something!</p>
+              <p>Arriving on <strong>Sunday, November 28</strong>? Allow time for your airport and boat transfers. Shangri-La check-in starts at <strong>2 PM</strong>, and the Island Sundowner begins at <strong>4:30 PM</strong>.</p>
             </section>
             <article>
               <h3><Artwork file="palm" />Where to stay</h3>
-              <p>We’ll be staying at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong>, where our ceremony and reception will take place, and we’d love to have you there with us.</p>
-              <p>Tucked away at the northern end of the island, the 5-star resort offers a quiet, private escape from the bustle of White Beach.</p>
+              <p>We’ll be staying at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong>, where we’ll also be getting married. We’d love to have you stay with us!</p>
               <section className="stay-group" aria-labelledby="rooms-heading">
                 <h4 id="rooms-heading">Wedding rates</h4>
-                <p>Our special rates at Shangri-La are available from <strong>November 26 to December 2, 2027</strong>, with a <strong>two-night minimum</strong>.</p>
+                <p>Special wedding rates are available <strong>November 26 to December 2, 2027</strong>, with a <strong>two-night minimum</strong>.</p>
                 <details className="travel-dropdown">
                   <summary>Room rates &amp; inclusions</summary>
                   <table className="guest-rates">
@@ -370,15 +368,15 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 </details>
                 <details className="travel-dropdown">
                   <summary>Room capacity</summary>
-                  <p>For these room limits, children are ages 11 and under.</p>
+                  <p>Children are ages 11 and under.</p>
                   <dl>
                     <dt>Deluxe Room, Deluxe Seaview Room, Premier Seaview Room, and Seaview Suite</dt>
                     <dd>2 adults and 2 children, or 3 adults only.</dd>
                     <dt>Premier Family Room</dt>
                     <dd>2 adults and 2 children, 3 adults and 1 child, or 4 adults only.</dd>
                   </dl>
-                  <p>For all room types, an extra charge applies for each adult after the first two. Connecting rooms are subject to availability.</p>
-                  <p>Let us know if you want help finding a roommate!</p>
+                  <p>There’s an extra charge for each adult after the first two. Connecting rooms are subject to availability.</p>
+                  <p>Need a roommate? Let us know!</p>
                 </details>
                 <details className="travel-dropdown" id="booking-heading">
                   <summary>Booking instructions</summary>
@@ -388,20 +386,20 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   <ul className="travel-list">
                     {reservationFields.map(field => <li key={field}>{field}</li>)}
                   </ul>
-                  <p>No payment is needed to reserve your room. Shangri-La will email you a secure credit card payment link <strong>120 days before check-in</strong>, when payment is due.</p>
+                  <p>No upfront payment is required. Shangri-La will email you a secure credit card payment link <strong>120 days before check-in</strong>, when payment is due.</p>
                 </details>
                 <p className="villa-note"><strong>Prefer a villa?</strong> Wedding rates don’t apply to villas. For prices and availability, <a href="https://www.shangri-la.com/boracay/boracayresort/rooms-suites/">browse Shangri-La’s villas</a> or <a href="mailto:reservations.slbo@shangri-la.com">email the resort</a>.</p>
               </section>
               <section className="stay-group white-beach-options" aria-labelledby="white-beach-heading">
                 <h4 id="white-beach-heading">Prefer to stay on White Beach?</h4>
-                <p>If you’d like to be closer to the island’s restaurants, cafés, and nightlife, we recommend <strong>Station 1</strong>, a quieter stretch of Boracay’s famous White Beach.</p>
-                <p>Two beachfront options are <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Island Sundowner, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
+                <p>We recommend <strong>Station 1</strong> for its quieter beachfront and proximity to restaurants and nightlife.</p>
+                <p>Consider <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Island Sundowner, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
               </section>
             </article>
             <article>
               <h3><Artwork file="airplane" />Getting to Boracay</h3>
               <h4>Flying to Manila (MNL)</h4>
-              <p>Flying from the US? Choose your departure city for a few ways to get to Manila. Check with the airline for flights on your travel dates.</p>
+              <p>Flying from the US? Explore suggested routes below. Check with your airline for current schedules.</p>
               {manilaFlights.map(({ city, origin, nonstop, connections }) => (
                 <details className="travel-dropdown" key={origin}>
                   <summary>From {city} ({origin})</summary>
@@ -420,20 +418,20 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 </details>
               ))}
               <h4>Flying to Caticlan (MPH)</h4>
-              <p>Fly into <strong>Caticlan Airport (MPH)</strong>, the closest airport to Boracay. From Manila, it’s about <strong>45 minutes</strong> in the air.</p>
-              <p>If you’re flying through Manila, you can connect the same day or spend a night or two in the city and book your Caticlan flights separately.</p>
-              <p>These airlines fly from Manila to Caticlan daily:</p>
+              <p><strong>Caticlan Airport (MPH)</strong> is the closest airport to Boracay, about a <strong>45-minute flight</strong> from Manila.</p>
+              <p>Connect the same day or spend a night or two exploring Manila.</p>
+              <p>These airlines fly daily from Manila to Caticlan.</p>
               <ul className="travel-list">
                 <li><a href="https://www.philippineairlines.com/">Philippine Airlines</a></li>
                 <li><a href="https://www.cebupacificair.com/">Cebu Pacific Air</a></li>
                 <li><a href="https://www.airasia.com/en/gb">AirAsia</a></li>
               </ul>
               <h4>Getting to the island</h4>
-              <p>The drive from Caticlan Airport to the jetty takes <strong>5–10 minutes</strong>. From there, take a boat to Boracay. Your hotel can help arrange both transfers.</p>
+              <p>From Caticlan Airport, it’s a <strong>5- to 10-minute drive</strong> to the jetty, then a short boat ride to Boracay. Your hotel can help arrange both transfers.</p>
               <h4>Staying at Shangri-La?</h4>
-              <p>The resort will arrange your transfer from the airport to its private <strong>Mabuhay Lounge</strong> at the jetty. From there, it’s a <strong>10-minute speedboat ride</strong> directly to the resort’s private jetty.</p>
+              <p>Shangri-La will take you from the airport to its private <strong>Mabuhay Lounge</strong>. From there, it’s a <strong>10-minute speedboat ride</strong> to the resort.</p>
               <h4>Need an airport transfer?</h4>
-              <p>If your stay doesn’t include airport transfers, these companies offer shared door-to-door and private transfers between Boracay and <strong>Caticlan Airport</strong>.</p>
+              <p>These companies offer shared and private door-to-door transfers.</p>
               <ul className="travel-list">
                 <li><a href="https://www.facebook.com/layodstransport/">Layod’s Travel &amp; Tours</a></li>
                 <li><a href="https://www.southwesttours.com.ph/">Southwest Travel &amp; Tours</a></li>
@@ -457,34 +455,37 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </details>
             <details>
               <summary>Are children welcome?</summary>
-              <p>Yes! We’d love to celebrate with your little ones. Just let us know if they’ll be joining us so we can plan accordingly.</p>
-              <p>Shangri-La Boracay is a great place for families. Kids can play at the <a href="https://www.shangri-la.com/boracay/boracayresort/for-kids/">Adventure Zone</a>, the resort’s indoor playground. The resort also offers <a href="https://www.shangri-la.com/boracay/boracayresort/about/services-facilities/">babysitting</a> for children ages 4 and up. Please <a href="mailto:boracay@shangri-la.com">contact the resort</a> directly for rates and availability.</p>
+              <p>Absolutely! We’d love to celebrate with your little ones. Just let us know if they’re joining.</p>
+              <p>Shangri-La offers an <a href="https://www.shangri-la.com/boracay/boracayresort/for-kids/">indoor playground</a> and <a href="https://www.shangri-la.com/boracay/boracayresort/about/services-facilities/">babysitting</a> for children ages 4 and up. <a href="mailto:boracay@shangri-la.com">Contact the resort</a> for rates and availability.</p>
             </details>
             <details>
-              <summary>What should I know before traveling to the Philippines?</summary>
-              <p>Travelers from many countries can visit the Philippines without a visa for up to <strong>30 days</strong>. Before booking, check the <a href="https://evisa.gov.ph/page/policy?l1=Non-Immigrant%20Visas&amp;l2=Free%20to%20enter%20the%20Philippines%20without%20Visa">official visa-free entry guidelines</a> to see which requirements and length of stay apply to your passport.</p>
-              <p>Most travelers also need to complete the free <a href="https://etravel.gov.ph/">Philippine eTravel form</a> within 72 hours before arriving in the Philippines. Save a screenshot of your QR code, and check the <a href="https://etravel.gov.ph/frequently-asked-questions">latest requirements</a> before you fly.</p>
+              <summary>Do I need a visa?</summary>
+              <p>Passport holders from most countries, including the US, can visit the Philippines visa-free for up to <strong>30 days</strong>. Check the <a href="https://evisa.gov.ph/page/policy?l1=Non-Immigrant%20Visas&amp;l2=Free%20to%20enter%20the%20Philippines%20without%20Visa">official entry requirements</a> for your passport before traveling.</p>
             </details>
             <details>
-              <summary>What should I pack for Boracay?</summary>
-              <p>Between celebrations, you’ll want swimwear, light layers, sunscreen, sunglasses, and insect repellent. For the wedding, pack shoes that work on grass and sand. Dressy flats, wedges, or block heels are all good options.</p>
-              <p>Leave a little room in your suitcase for <em>pasalubong</em> (gifts to bring home)!</p>
+              <summary>Do I need to register for eTravel?</summary>
+              <p>Yes, if you’re arriving from abroad! Complete the free <a href="https://etravel.gov.ph/">Philippine eTravel form</a> within <strong>72 hours before arrival</strong> and save your QR code for your flight.</p>
             </details>
             <details>
-              <summary>Where should I go while I’m in Boracay?</summary>
-              <p>For a slow morning, head to <strong>Diniwid Beach</strong>, just beyond Station 1. Stop by <strong>D’Mall in Station 2</strong> for lunch, then take a sunset stroll along <strong>White Beach</strong> to watch the paraws sail by.</p>
-              <p>Have another afternoon to spare? Take a tricycle to <strong>Puka Shell Beach</strong> on the northern tip of the island for a quieter stretch of sand.</p>
+              <summary>What should I pack?</summary>
+              <p>Swimwear, light layers, sunscreen, sunglasses, insect repellent, and shoes suitable for grass and sand.</p>
+              <p>Save a little suitcase space for <em>pasalubong</em> (gifts to bring home)!</p>
+            </details>
+            <details>
+              <summary>What should I do in Boracay?</summary>
+              <p>Spend a quiet morning at <strong>Diniwid Beach</strong>, grab lunch at <strong>D’Mall</strong>, and catch the sunset along <strong>White Beach</strong>.</p>
+              <p>For a quieter afternoon, take a tricycle to <strong>Puka Shell Beach</strong>.</p>
             </details>
             <details>
               <summary>Do you have a wedding registry?</summary>
-              <p>Having you with us in Boracay is the greatest gift of all. If you’d like to contribute to our honeymoon fund, you can do so through <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
+              <p>Celebrating with you in Boracay is the greatest gift of all. Should you wish to contribute to our honeymoon fund, you can do so through <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
             </details>
           </div>
           <div className="travel-details buddymoon-invitation">
             <section className="reservation-details" aria-labelledby="buddymoon">
               <h3 id="buddymoon">Buddymoon in El Nido, Palawan</h3>
-              <p>Not ready to say goodbye? Join us in El Nido from <strong>November 30 to December 3, 2027</strong>, for a few more days of island hopping, hidden lagoons, and good company.</p>
-              <p>We’ll fly directly from Caticlan on November 30. Let us know if you’re interested, no commitment needed!</p>
+              <p>Not ready to say goodbye? Join us in El Nido from <strong>November 30 to December 3, 2027</strong>, for island hopping, hidden lagoons, and good company.</p>
+              <p>We’ll fly directly from Caticlan on November 30. Let us know if you’re interested. No commitment needed!</p>
             </section>
           </div>
         </section>

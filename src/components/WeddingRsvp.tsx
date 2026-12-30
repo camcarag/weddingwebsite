@@ -127,7 +127,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
     <form ref={form} className="wedding-rsvp-form" onSubmit={submit}>
       {existing ? <p>Review your invitation and save any changes. We’ll send an updated copy to {existing.email}.</p>
         : recover ? <p>Enter a guest’s full name and the contact email used for the original RSVP.</p>
-        : <p>Enter the full name of anyone on your invitation. You can reply for everyone together.</p>}
+        : <p>Enter any guest’s full name to RSVP for everyone on your invitation.</p>}
       <fieldset disabled={busy}>
         {!existing && <label>Guest’s full name
           <input name="name" autoComplete="name" maxLength={150} required readOnly={verified} />
