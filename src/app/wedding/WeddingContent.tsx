@@ -568,7 +568,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li>Enjoy dinner by the water on White Beach.</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
                 <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat.</li>
-                <li>Feeling adventurous? Try parasailing!</li>
+                <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach!</li>
               </ul>
               <p><strong>Staying at Shangri-La?</strong> The resort offers <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">activities throughout the day</a>. We especially recommend dinner at <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, its clifftop seafood restaurant.</p>
             </details>
