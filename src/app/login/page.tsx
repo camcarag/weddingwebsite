@@ -1,3 +1,4 @@
+import RememberRsvp from "./RememberRsvp";
 import { Bricolage_Grotesque } from "next/font/google";
 import { login } from "./actions";
 
@@ -12,6 +13,7 @@ export default async function LoginPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f6efe1] p-6">
+      <RememberRsvp />
       <form
         action={login}
         className="w-full max-w-sm rounded-3xl border border-neutral-900/10 bg-white p-8 text-center shadow-lg"

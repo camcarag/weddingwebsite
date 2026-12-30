@@ -1,5 +1,5 @@
-import FloatingIcons from "@/components/FloatingIcons";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return <FloatingIcons />;
+  redirect("/wedding");
 }

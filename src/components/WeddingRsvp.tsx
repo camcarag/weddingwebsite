@@ -1,0 +1,167 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+type Answer = { name: string; dinner: string; wedding: string; dietary: string };
+type Existing = { email: string; revision: string; answers: Answer[]; key: string };
+
+async function requestRsvp(data: object) {
+  return fetch("/api/rsvp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+}
+
+export default function WeddingRsvp({ online }: { online: boolean }) {
+  const [guests, setGuests] = useState<string[]>([]);
+  const [existing, setExisting] = useState<Existing>();
+  const [recover, setRecover] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const form = useRef<HTMLFormElement>(null);
+  const id = useRef("");
+  const verified = guests.length > 0;
+
+  useEffect(() => {
+    if (!online) return;
+    let active = true;
+    async function loadInvite() {
+      const fragment = location.hash.startsWith("#edit=") ? location.hash : sessionStorage.getItem("pendingRsvp");
+      if (!fragment || !/^#edit=[A-Za-z0-9_-]{43}$/.test(fragment)) return;
+      const key = fragment.slice(6);
+      const panel = form.current?.closest("details");
+      if (panel) {
+        panel.open = true;
+        panel.scrollIntoView();
+      }
+      setBusy(true);
+      setError("");
+      try {
+        const response = await requestRsvp({ review: true, key });
+        if (!response.ok) throw new Error();
+        const result: Existing = await response.json();
+        if (!active) return;
+        setExisting({ ...result, key });
+        setGuests(result.answers.map(answer => answer.name));
+        setRecover(false);
+        sessionStorage.removeItem("pendingRsvp");
+        history.replaceState(null, "", "#rsvp-details");
+      } catch {
+        if (active) setError("We couldn’t open this RSVP. Try the link again or request a new email.");
+      } finally {
+        if (active) setBusy(false);
+      }
+    }
+    void loadInvite();
+    return () => { active = false; };
+  }, [online]);
+
+  function reset() {
+    setGuests([]);
+    setExisting(undefined);
+    setError("");
+    setRecover(false);
+    id.current = "";
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);
+    setError("");
+    try {
+      if (verified) id.current ||= crypto.randomUUID();
+      const answers = guests.map((name, index) => ({
+        name,
+        dinner: data[`dinner-${index}`],
+        wedding: data[`wedding-${index}`],
+        dietary: data[`dietary-${index}`],
+      }));
+      const response = await requestRsvp({
+        name: data.name, email: data.email, lookup: !verified && !recover, resend: recover,
+        key: existing?.key, revision: existing?.revision, answers, id: id.current,
+      });
+      if (response.status === 409) {
+        reset();
+        setRecover(true);
+        setError("We already have a reply for this invitation. Request an edit link below.");
+        return;
+      }
+      if (response.status === 412) {
+        setError("Someone updated this RSVP. Open the link in your latest email to review the changes.");
+        return;
+      }
+      if (response.status === 422) {
+        reset();
+        setError("We couldn’t match this invitation. Check the name or message Cam or Jon.");
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const result = await response.json();
+      if (result.requested) setMessage("If the details match, we’ll send a copy and private edit link to the original contact email.");
+      else if (result.names) setGuests(result.names);
+      else if (result.saved) setMessage("Thank you! We’ve saved your RSVP. We’ll email you a copy with a private link to make changes.");
+      else throw new Error();
+    } catch {
+      setError("We couldn’t confirm your request. Please try again or message Cam or Jon.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!online) return <p>Online RSVPs are unavailable. Please message Cam or Jon.</p>;
+  if (message) return <p role="status">{message}</p>;
+
+  function actionLabel() {
+    if (busy) return "Please wait…";
+    if (recover) return "Email my edit link";
+    if (existing) return "Save changes";
+    if (!verified) return "Find my invitation";
+    return guests.length > 1 ? "Send our RSVP" : "Send my RSVP";
+  }
+
+  return (
+    <form ref={form} className="wedding-rsvp-form" onSubmit={submit}>
+      {existing ? <p>Review your invitation and save any changes. We’ll send an updated copy to {existing.email}.</p>
+        : recover ? <p>Enter a guest’s full name and the contact email used for the original RSVP.</p>
+        : <p>Enter the full name of anyone on your invitation. You can reply for everyone together.</p>}
+      <fieldset disabled={busy}>
+        {!existing && <label>Guest’s full name
+          <input name="name" autoComplete="name" maxLength={150} required readOnly={verified} />
+        </label>}
+        {!existing && (verified || recover) && (
+          <label>Contact email
+            <input name="email" type="email" autoComplete="email" maxLength={254} required />
+            {!recover && <small>We’ll send your RSVP and a private edit link here.</small>}
+          </label>
+        )}
+        {guests.map((guest, index) => (
+          <fieldset className="rsvp-guest" key={index}>
+            <legend>{guest}</legend>
+            {([["dinner", "Island Sundowner · November 28"], ["wedding", "Wedding day · November 29"]] as const).map(([key, label]) => (
+              <label key={key}>{label}
+                <select name={`${key}-${index}`} required defaultValue={existing?.answers[index][key] ?? ""}>
+                  <option value="" disabled>Select a response</option>
+                  <option value="Yes">Attending</option>
+                  <option value="No">Unable to attend</option>
+                </select>
+              </label>
+            ))}
+            <label>Dietary requirements (optional)
+              <textarea name={`dietary-${index}`} defaultValue={existing?.answers[index].dietary} maxLength={500} rows={2} />
+            </label>
+          </fieldset>
+        ))}
+        <button type="submit">{actionLabel()}</button>
+        <button className="rsvp-secondary" type="button" onClick={() => {
+          reset();
+          if (!recover && !verified) setRecover(true);
+        }}>{recover || verified ? "Find another invitation" : "Already replied? Request an edit link"}</button>
+      </fieldset>
+      {error && <p role="alert">{error}</p>}
+    </form>
+  );
+}

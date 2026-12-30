@@ -25,5 +25,5 @@ export async function login(formData: FormData) {
     path: "/",
   });
 
-  redirect("/");
+  redirect("/wedding");
 }

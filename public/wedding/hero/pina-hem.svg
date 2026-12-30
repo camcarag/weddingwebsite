@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" preserveAspectRatio="none">
+  <!-- Follow the middle of the stitched hem in pina-burda.webp. -->
+  <path d="M0 0H960V148
+    C950 172 922 180 903 176 Q897 211 839 195 Q810 232 761 195
+    Q712 212 700 176 Q660 181 638 149
+    Q618 182 577 176 Q573 211 516 195 Q480 232 439 195
+    Q387 211 383 176 Q339 180 317 149
+    Q298 182 254 176 Q248 211 193 195 Q155 232 117 195
+    Q64 211 56 176 Q13 180 0 148Z"/>
+</svg>
