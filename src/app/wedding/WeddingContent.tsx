@@ -538,7 +538,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="wedding-faqs">
             <details>
               <summary>Can I bring a plus-one?</summary>
-              <p>We can only accommodate guests named on your invitation.</p>
+              <p>We can only accommodate guests named on your invitation. If your personal situation changes&nbsp;😉, reach out to Cam or Jon and we’ll figure something out.</p>
             </details>
             <details>
               <summary>Are children welcome?</summary>
@@ -564,7 +564,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <ul className="travel-list">
                 <li>Treat yourself to a massage.</li>
                 <li>Order a <strong>ripe mango shake</strong>. It’s a must!</li>
-                <li>Walk the length of White Beach.</li>
+                <li>Walk the length of White Beach with powdery white sand between your toes.</li>
                 <li>Enjoy dinner by the water on White Beach.</li>
                 <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold!</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
