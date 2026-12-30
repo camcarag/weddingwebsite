@@ -556,12 +556,21 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             <details>
               <summary>What should I pack?</summary>
               <p>Swimwear, light layers, sunscreen, sunglasses, insect repellent, and shoes suitable for grass and sand.</p>
+              <p>Bring some <strong>cash in Philippine pesos</strong>, preferably in small bills. Many local vendors don’t accept credit cards. You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
               <p>Save a little suitcase space for <em>pasalubong</em> (gifts to bring home)!</p>
             </details>
             <details>
               <summary>What should I do in Boracay?</summary>
-              <p>Spend a quiet morning at <strong>Diniwid Beach</strong>, grab lunch at <strong>D’Mall</strong>, and catch the sunset along <strong>White Beach</strong>.</p>
-              <p>For a quieter afternoon, take a tricycle to <strong>Puka Shell Beach</strong>.</p>
+              <ul className="travel-list">
+                <li>Treat yourself to a massage.</li>
+                <li>Order a <strong>ripe mango shake</strong>. It’s a must!</li>
+                <li>Walk the length of White Beach.</li>
+                <li>Enjoy dinner by the water on White Beach.</li>
+                <li>Explore D’Mall for local finds and souvenirs.</li>
+                <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat.</li>
+                <li>Feeling adventurous? Try parasailing!</li>
+              </ul>
+              <p><strong>Staying at Shangri-La?</strong> The resort offers <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">activities throughout the day</a>. We especially recommend dinner at <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, its clifftop seafood restaurant.</p>
             </details>
             <details>
               <summary>Do you have a wedding registry?</summary>
