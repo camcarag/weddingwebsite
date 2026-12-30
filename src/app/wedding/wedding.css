@@ -36,7 +36,8 @@
 .embroidery-header nav{position:absolute;right:0;top:58px;min-width:230px;border:1px solid #850e3330;box-shadow:0 10px 30px #65431e15;padding:20px;display:grid;gap:8px;text-align:left}
 .embroidery-header nav a{padding:10px;font-size:17px;text-decoration:none}
 .mustard-sections {
-  padding-top: 50px;
+  /* Clear the 108px scalloped hem before the Schedule anchor. */
+  padding-top: 110px;
 }
 .couple-photo{position:relative;width:76%;max-width:450px;margin:0 auto}
 .couple-portrait{width:100%}
@@ -49,10 +50,8 @@
 .embroidered-hero {
   padding: 132px 24px 76px;
 }
-@media (max-width: 600px) {
-  .mustard-sections { padding-top: 34px; }
-}
 .embroidery-section{padding:65px 26px;max-width:1050px;margin:0 auto;scroll-margin-top:24px}
+.schedule-section { padding-block: 36px 30px; }
 .stitched-heading{position:relative;width:245px;max-width:80%;margin:0 auto 40px}
 .stitched-heading img{width:100%}
 .heading-stitches {
@@ -73,7 +72,7 @@
 .venue-flower{position:absolute;width:112%;max-width:none!important;left:-62%;bottom:-48%}
 .travel-section {
   max-width: none;
-  padding-top: 95px;
+  padding-top: 30px;
 }
 .travel-heading{width:320px;max-width:calc(100vw - 116px);margin-bottom:20px}
 .section-intro{font-size:18px;line-height:1.7;margin:0 auto 36px}
@@ -113,7 +112,26 @@
 .wedding-faqs details[open] summary::after{content:'−'}
 .wedding-faqs p{padding:0 20px 24px 0}
 .wedding-faqs a, .wedding-event details a { text-decoration: underline; }
-@media(max-width:600px){.embroidered-hero{padding:125px 24px 78px}.couple-photo{width:76%}.embroidered-hero h1{width:89%;margin-top:8px;margin-bottom:7px}.wedding-date{font-size:17px}.embroidery-section{padding:62px 28px}.stitched-heading{width:218px;margin-bottom:30px}.wedding-events{grid-template-columns:1fr;gap:4rem;padding:0}.wedding-event h3{font-size:18px}.wedding-event p{font-size:17px;margin-bottom:22px}.venue-picture{width:145px;max-width:48%}.travel-section{padding-top:70px}.travel-heading{width:280px;margin-bottom:22px}.section-intro{font-size:16px}.faq-heading{width:150px}.faq-section{padding-top:50px}.wedding-faqs summary{font-size:16px}}
+@media (max-width: 600px) {
+  .embroidered-hero { padding: 125px 24px 78px; }
+  .couple-photo { width: 76%; }
+  .embroidered-hero h1 { width: 89%; margin-top: 8px; margin-bottom: 7px; }
+  .wedding-date { font-size: 17px; }
+  .mustard-sections { padding-top: 92px; }
+  .embroidery-section { padding: 62px 28px; }
+  .schedule-section { padding-block: 28px 24px; }
+  .stitched-heading { width: 218px; margin-bottom: 30px; }
+  .wedding-events { grid-template-columns: 1fr; gap: 4rem; padding: 0; }
+  .wedding-event h3 { font-size: 18px; }
+  .wedding-event p { font-size: 17px; margin-bottom: 22px; }
+  .venue-picture { width: 145px; max-width: 48%; }
+  .travel-section { padding-top: 24px; }
+  .travel-heading { width: 280px; margin-bottom: 22px; }
+  .section-intro { font-size: 16px; }
+  .faq-heading { width: 150px; }
+  .faq-section { padding-top: 50px; }
+  .wedding-faqs summary { font-size: 16px; }
+}
 
 .wedding-event h3 img {
   width: min(100%, clamp(175px, 48vw, 240px));
