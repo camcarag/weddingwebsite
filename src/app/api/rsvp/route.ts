@@ -7,6 +7,8 @@ function validAnswer(value: unknown) {
   return typeof answer.name === "string" && answer.name.length <= 150 &&
     [answer.dinner, answer.wedding].every(v => v === "Yes" || v === "No") &&
     [undefined, "", "Interested", "Maybe", "No"].some(v => v === answer.buddymoon) &&
+    (answer.whatsapp === undefined || answer.whatsapp === "" ||
+      (typeof answer.whatsapp === "string" && /^\+[1-9]\d{6,14}$/.test(answer.whatsapp))) &&
     typeof answer.dietary === "string" && answer.dietary.length <= 500;
 }
 
@@ -49,7 +51,9 @@ export async function POST(request: Request) {
     }
     // Older Apps Script deployments silently discard extra fields.
     const askBuddymoon = version.buddymoonInterest === true;
-    if (saving && !askBuddymoon && answers.some((a: { buddymoon?: string }) => a.buddymoon)) {
+    const askWhatsApp = version.whatsapp === true;
+    if (saving && answers.some((a: { buddymoon?: string; whatsapp?: string }) =>
+      (!askBuddymoon && a.buddymoon) || (!askWhatsApp && a.whatsapp))) {
       return new Response(null, { status: 503 });
     }
     const result = await fetch(url, {
@@ -64,12 +68,12 @@ export async function POST(request: Request) {
     if (reply.stale) return new Response(null, { status: 412 });
     if (resend && reply.requested) return Response.json({ requested: true });
     if (review && reply.answers) {
-      return Response.json({ answers: reply.answers, email: reply.email, revision: reply.revision, askBuddymoon },
+      return Response.json({ answers: reply.answers, email: reply.email, revision: reply.revision, askBuddymoon, askWhatsApp },
         { headers: { "Cache-Control": "no-store" } });
     }
     if (reply.alreadyReceived) return new Response(null, { status: 409 });
     if (lookup && Array.isArray(reply.names) && reply.names.length) {
-      return Response.json({ names: reply.names, askBuddymoon }, { headers: { "Cache-Control": "no-store" } });
+      return Response.json({ names: reply.names, askBuddymoon, askWhatsApp }, { headers: { "Cache-Control": "no-store" } });
     }
     if (lookup || !reply.saved) return new Response(null, { status: 502 });
     return Response.json({ saved: true });

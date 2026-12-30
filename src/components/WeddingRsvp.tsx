@@ -2,8 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-type Answer = { name: string; dinner: string; wedding: string; buddymoon?: string; dietary: string };
+type Answer = { name: string; dinner: string; wedding: string; buddymoon?: string; dietary: string; whatsapp?: string };
 type Existing = { email: string; revision: string; answers: Answer[]; key: string };
+type Questions = { askBuddymoon: boolean; askWhatsApp: boolean };
+
+function phoneNumber(value: FormDataEntryValue | undefined) {
+  return typeof value === "string" ? value.trim().replace(/[ ().-]/g, "") : undefined;
+}
 
 async function requestRsvp(data: object) {
   return fetch("/api/rsvp", {
@@ -15,7 +20,7 @@ async function requestRsvp(data: object) {
 
 export default function WeddingRsvp({ online }: { online: boolean }) {
   const [guests, setGuests] = useState<string[]>([]);
-  const [askBuddymoon, setAskBuddymoon] = useState(false);
+  const [questions, setQuestions] = useState<Questions>();
   const [existing, setExisting] = useState<Existing>();
   const [recover, setRecover] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -42,10 +47,10 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
       try {
         const response = await requestRsvp({ review: true, key });
         if (!response.ok) throw new Error();
-        const result: Existing & { askBuddymoon: boolean } = await response.json();
+        const result: Existing & Questions = await response.json();
         if (!active) return;
         setExisting({ ...result, key });
-        setAskBuddymoon(result.askBuddymoon);
+        setQuestions({ askBuddymoon: result.askBuddymoon, askWhatsApp: result.askWhatsApp });
         setGuests(result.answers.map(answer => answer.name));
         setRecover(false);
         sessionStorage.removeItem("pendingRsvp");
@@ -62,6 +67,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
 
   function reset() {
     setGuests([]);
+    setQuestions(undefined);
     setExisting(undefined);
     setError("");
     setRecover(false);
@@ -81,6 +87,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
         dinner: data[`dinner-${index}`],
         wedding: data[`wedding-${index}`],
         buddymoon: data[`buddymoon-${index}`],
+        whatsapp: phoneNumber(data[`whatsapp-${index}`]),
         dietary: data[`dietary-${index}`],
       }));
       const response = await requestRsvp({
@@ -106,7 +113,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
       const result = await response.json();
       if (result.requested) setMessage("If the details match, we’ll send a copy and private edit link to the original contact email.");
       else if (result.names) {
-        setAskBuddymoon(result.askBuddymoon);
+        setQuestions({ askBuddymoon: result.askBuddymoon, askWhatsApp: result.askWhatsApp });
         setGuests(result.names);
       }
       else if (result.saved) setMessage("Thank you! We’ve saved your RSVP. We’ll email you a copy with a private link to make changes.");
@@ -144,6 +151,13 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
             {!recover && <small>We’ll send your RSVP and a private edit link here.</small>}
           </label>
         )}
+        {verified && questions?.askWhatsApp && (
+          <div id="whatsapp-info">
+            Our wedding coordinator will start a WhatsApp group before the wedding to share weekend updates.{" "}
+            {guests.length === 1 ? "Add your number below if you’d like to join." : "Only add numbers for guests who’d like to join."}{" "}
+            Group members can see each other’s numbers.
+          </div>
+        )}
         {guests.map((guest, index) => (
           <fieldset className="rsvp-guest" key={index}>
             <legend>{guest}</legend>
@@ -156,7 +170,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
                 </select>
               </label>
             ))}
-            {askBuddymoon && (
+            {questions?.askBuddymoon && (
               <label>Buddymoon in El Nido (optional)
                 <small>November 30 to December 3. No commitment needed!</small>
                 <select name={`buddymoon-${index}`} defaultValue={existing?.answers[index].buddymoon ?? ""}>
@@ -170,6 +184,21 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
             <label>Dietary requirements (optional)
               <textarea name={`dietary-${index}`} defaultValue={existing?.answers[index].dietary} maxLength={500} rows={2} />
             </label>
+            {questions?.askWhatsApp && (
+              <label>WhatsApp number (optional)
+                <input
+                  type="tel" name={`whatsapp-${index}`} autoComplete="off"
+                  aria-describedby="whatsapp-info" defaultValue={existing?.answers[index].whatsapp ?? ""}
+                  placeholder="+1 202 555 0123" maxLength={32}
+                  onChange={event => {
+                    const value = event.currentTarget.value;
+                    event.currentTarget.setCustomValidity(!value.trim() || /^\+[1-9]\d{6,14}$/.test(phoneNumber(value) ?? "")
+                      ? "" : "Enter a phone number starting with + and your country code, or leave this field blank.");
+                  }}
+                />
+                <small>Include your country code, such as +1 or +63.</small>
+              </label>
+            )}
           </fieldset>
         ))}
         <button type="submit">{actionLabel()}</button>

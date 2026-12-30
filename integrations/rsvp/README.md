@@ -8,11 +8,13 @@ If you already have a configured `Code.gs`, keep it local. To configure a fresh 
 4. Choose **Deploy → New deployment → Web app**. Execute as yourself and allow access by **Anyone** so the website server can submit without an interactive Google login. The script checks the shared secret before accepting a response. Keep the spreadsheet private.
 5. Copy the deployment URL ending in **/exec** into **RSVP_WEB_APP_URL**. Set both variables in .env.local for local preview and in the hosting environment for the live site. Restart the preview or redeploy after setting them.
 6. Set **RSVP_SITE_URL** to the public HTTPS origin of the wedding website, without /wedding. Vercel deployments can use VERCEL_PROJECT_PRODUCTION_URL automatically. Development defaults to http://127.0.0.1:3000, so preview links only work on the computer running the preview.
-7. Keep columns I–L on the RSVPs tab available. The script uses them for guest email delivery, the response revision, the site address, and Buddymoon interest. Column H tracks the organizer email. Pending emails are retried hourly. Sent means Google accepted the message.
+7. Keep columns I–M on the RSVPs tab available. The script uses them for guest email delivery, the response revision, the site address, Buddymoon interest and WhatsApp numbers. Column H tracks the organizer email. Pending emails are retried hourly. Sent means Google accepted the message.
 
 ## Updating an existing deployment
 
-Check that column L on the RSVPs tab is empty or already labeled **Buddymoon interest**. Replace the Apps Script editor contents with Code.gs. Save, then select Deploy → Manage deployments → Edit → New version → Deploy. Keep the existing deployment URL and secret. You don’t need to run setup again. The script adds the column header automatically.
+On the RSVPs tab, check that columns L and M are empty or already labeled **Buddymoon interest** and **WhatsApp number**, respectively. Replace the Apps Script editor contents with Code.gs. Save, then select Deploy → Manage deployments → Edit → New version → Deploy. Keep the existing deployment URL and secret. You don’t need to run setup again. The script adds the column headers automatically.
+
+The optional WhatsApp field appears after invitation lookup or during edits once the deployment reports `whatsapp: true`. Column M stores each guest’s number with the country code. A blank cell means the guest has not opted in. Use the latest numbers when creating the group. The website does not create a group, message anyone on WhatsApp or include numbers in RSVP emails.
 
 The website shows the optional El Nido question after invitation lookup or when editing a reply, once the deployment reports `buddymoonInterest: true`. Filter column L by **Interested**, **Maybe**, or **No** to see individual guests’ responses. A blank cell means the guest has not answered. Guests can change or clear their interest without changing their wedding plans.
 

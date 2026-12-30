@@ -1,16 +1,20 @@
 // Install in the RSVP sheet via Extensions > Apps Script.
 const spreadsheetId = 'YOUR_SPREADSHEET_ID';
 const recipient = 'YOUR_TEST_EMAIL';
-const columns = ['Response ID', 'Received', 'Guest', 'Email', 'Sunset Salu-Salo', 'Wedding day', 'Dietary requirements', 'Coordinator email', 'Guest email', 'Revision', 'Website', 'Buddymoon interest'];
+const columns = ['Response ID', 'Received', 'Guest', 'Email', 'Sunset Salu-Salo', 'Wedding day', 'Dietary requirements', 'Coordinator email', 'Guest email', 'Revision', 'Website', 'Buddymoon interest', 'WhatsApp number'];
 
 function ensureRsvpHeaders(sheet) {
   const eventHeader = sheet.getRange(1, 5);
   if (eventHeader.getDisplayValue() === 'Island Sundowner') eventHeader.setValue(columns[4]);
-  const header = sheet.getRange('L1');
-  if (header.getDisplayValue() === columns[11]) return;
-  if (!sheet.getRange(1, 12, sheet.getLastRow(), 1).isBlank()) throw new Error('Check RSVP column L');
-  header.setValue(columns[11]).setFontWeight('bold');
-  sheet.autoResizeColumn(12);
+  for (const column of [12, 13]) {
+    const header = sheet.getRange(1, column);
+    if (header.getDisplayValue() === columns[column - 1]) continue;
+    if (!sheet.getRange(1, column, sheet.getLastRow(), 1).isBlank()) {
+      throw new Error('Check RSVP column ' + column);
+    }
+    header.setValue(columns[column - 1]).setFontWeight('bold');
+    sheet.autoResizeColumn(column);
+  }
 }
 
 function setup() {
@@ -19,7 +23,7 @@ function setup() {
   if (!sheet.getLastRow()) {
     sheet.appendRow(columns);
     sheet.setFrozenRows(1);
-    sheet.getRange('A1:L1').setFontWeight('bold');
+    sheet.getRange(1, 1, 1, columns.length).setFontWeight('bold');
     sheet.autoResizeColumns(1, columns.length);
   } else {
     ensureRsvpHeaders(sheet);
@@ -75,7 +79,7 @@ function json(value) {
 }
 
 function doGet() {
-  return json({ camTest: recipient.includes('@') && recipient === 'YOUR_TEST_EMAIL', householdRsvp: true, editableRsvp: true, buddymoonInterest: true });
+  return json({ camTest: recipient.includes('@') && recipient === 'YOUR_TEST_EMAIL', householdRsvp: true, editableRsvp: true, buddymoonInterest: true, whatsapp: true });
 }
 
 function normalizeName(value) {
@@ -124,7 +128,7 @@ function doPost(event) {
     const revision = matched && (matched.values[9] || matched.values[0]);
     if (data.review && matched) {
       return json({revision, email: matched.values[3], answers: rows.map(({values}) => ({
-        name: values[2], dinner: values[4], wedding: values[5], dietary: values[6], buddymoon: values[11] || ''
+        name: values[2], dinner: values[4], wedding: values[5], dietary: values[6], buddymoon: values[11] || '', whatsapp: values[12] || ''
       }))});
     }
     if (!data.site) return json({saved: false});
@@ -159,6 +163,10 @@ function doPost(event) {
     if (data.answers.some(a => ![undefined, '', 'Interested', 'Maybe', 'No'].includes(a.buddymoon))) {
       return json({saved: false});
     }
+    if (data.answers.some(a => a.whatsapp !== undefined && a.whatsapp !== '' &&
+        (typeof a.whatsapp !== 'string' || !/^\+[1-9]\d{6,14}$/.test(a.whatsapp)))) {
+      return json({saved: false});
+    }
     if (!matched) {
       const invited = new Set(roster.map(normalizeName));
       if (existing.some(row => invited.has(normalizeName(row.values[2])))) return json({alreadyReceived: true});
@@ -166,15 +174,18 @@ function doPost(event) {
     const start = sheet.getLastRow() + 1;
     const received = new Date();
     const output = data.answers.map((answer, i) => {
-      // Preserve interest when an older form sends an edit without this field.
+      // Older forms omit new fields. An explicit empty string clears a previous answer.
       const interest = answer.buddymoon === undefined && matched ? rows[i].values[11] : answer.buddymoon;
+      const whatsapp = answer.whatsapp === undefined && matched ? rows[i].values[12] : answer.whatsapp;
       const guest = [roster[i], matched ? matched.values[3] : data.email, answer.dinner, answer.wedding, answer.dietary];
       const safe = guest.map(value => /^[=+@\-]/.test(value) ? "'" + value : value);
       return {
         number: matched ? rows[i].number : start + i,
-        values: [matched ? matched.values[0] : data.id, received, ...safe, 'Pending', 'Pending', data.id, data.site, interest || '']
+        values: [matched ? matched.values[0] : data.id, received, ...safe, 'Pending', 'Pending', data.id, data.site, interest || '', whatsapp || '']
       };
     });
+    // Store international numbers as text so the leading + is retained.
+    sheet.getRangeList(output.map(row => 'M' + row.number)).setNumberFormat('@');
     if (output.some((row, i) => row.number !== output[0].number + i)) {
       // A sorted sheet can separate partners. Keep the complete response together during the write.
       const range = sheet.getRange(2, 1, sheet.getLastRow() - 1, columns.length);
