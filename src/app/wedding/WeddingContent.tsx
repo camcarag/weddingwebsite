@@ -483,9 +483,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="travel-details buddymoon-invitation">
             <section className="reservation-details" aria-labelledby="buddymoon">
               <h3 id="buddymoon">Buddymoon in El Nido, Palawan</h3>
-              <p>We’re organizing an optional buddymoon in <strong>El Nido, Palawan</strong> from <strong>November 30 to December 3, 2027</strong>. We plan to fly directly from Caticlan (MPH) to El Nido (ENI) the day after the wedding.</p>
-              <p>Boracay is for beach bumming on powdery white sand. El Nido is for exploring hidden turquoise lagoons tucked between towering limestone cliffs.</p>
-              <p>Thinking of joining us? Send either of us a message, even if you’re still deciding. No commitment needed! We’ll share more details later.</p>
+              <p>Not ready to say goodbye? Join us in El Nido from <strong>November 30 to December 3, 2027</strong>, for a few more days of island hopping, hidden lagoons, and good company.</p>
+              <p>We’ll fly directly from Caticlan on November 30. Let us know if you’re interested, no commitment needed!</p>
             </section>
           </div>
         </section>
