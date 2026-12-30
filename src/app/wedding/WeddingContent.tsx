@@ -565,7 +565,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </details>
             <details>
               <summary>Do you have a wedding registry?</summary>
-              <p>Celebrating with you in Boracay is the greatest gift of all. Should you wish to contribute to our honeymoon fund, you can do so through <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
+              <p>We know the time, effort and love it takes to join us in Boracay. Sharing this celebration with you is truly the greatest gift of all. If you still wish to spoil us, you can contribute to our honeymoon fund via <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
             </details>
           </div>
         </section>
