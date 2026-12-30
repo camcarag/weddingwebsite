@@ -85,16 +85,12 @@
   margin: auto;
   text-align: left;
 }
-.travel-details h3 .stitch-art { width: 1.45em; flex: none; }
-.reservation-details h3 { justify-content: center; text-align: center; text-wrap: balance; }
+.reservation-details h3 { text-align: center; text-wrap: balance; }
 .reservation-details {
   padding-bottom: 2rem;
   border-bottom: 1px solid #65431e40;
 }
 .travel-details h3 {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
   margin: 0 0 1rem;
   color: var(--burgundy);
   font: 700 clamp(1.75rem, 3vw, 2rem)/1.25 'Miniver', Georgia, serif;
@@ -116,13 +112,8 @@
 .wedding-faqs summary::after{content:'+';position:absolute;right:2px;top:19px;font-family:Georgia,serif;font-size:25px;color:var(--burgundy)}
 .wedding-faqs details[open] summary::after{content:'−'}
 .wedding-faqs p{padding:0 20px 24px 0}
-.travel-details.buddymoon-invitation { max-width: 650px; margin-top: 3.5rem; }
 .wedding-faqs a, .wedding-event details a { text-decoration: underline; }
-.embroidery-footer{padding:40px 24px 60px}
-.embroidery-footer > img{width:48px;margin:0 auto 20px}
-.embroidery-footer p{font-size:18px;margin-bottom:22px}
-.embroidery-footer a{font-size:14px}
-@media(max-width:600px){.embroidered-hero{padding:125px 24px 78px}.couple-photo{width:76%}.embroidered-hero h1{width:89%;margin-top:8px;margin-bottom:7px}.wedding-date{font-size:17px}.embroidery-section{padding:62px 28px}.stitched-heading{width:218px;margin-bottom:30px}.wedding-events{grid-template-columns:1fr;gap:4rem;padding:0}.wedding-event h3{font-size:18px}.wedding-event p{font-size:17px;margin-bottom:22px}.venue-picture{width:145px;max-width:48%}.travel-section{padding-top:70px}.travel-heading{width:280px;margin-bottom:22px}.section-intro{font-size:16px}.faq-heading{width:150px}.faq-section{padding-top:50px}.wedding-faqs summary{font-size:16px}.embroidery-footer{padding-top:20px}}
+@media(max-width:600px){.embroidered-hero{padding:125px 24px 78px}.couple-photo{width:76%}.embroidered-hero h1{width:89%;margin-top:8px;margin-bottom:7px}.wedding-date{font-size:17px}.embroidery-section{padding:62px 28px}.stitched-heading{width:218px;margin-bottom:30px}.wedding-events{grid-template-columns:1fr;gap:4rem;padding:0}.wedding-event h3{font-size:18px}.wedding-event p{font-size:17px;margin-bottom:22px}.venue-picture{width:145px;max-width:48%}.travel-section{padding-top:70px}.travel-heading{width:280px;margin-bottom:22px}.section-intro{font-size:16px}.faq-heading{width:150px}.faq-section{padding-top:50px}.wedding-faqs summary{font-size:16px}}
 
 .wedding-event h3 img {
   width: min(100%, clamp(175px, 48vw, 240px));
@@ -413,7 +404,7 @@
 @media (max-width: 767px) {
   .travel-details { grid-template-columns: minmax(0, 1fr); }
   .travel-details { max-width: 30rem; gap: 2rem; }
-  .travel-details h3 { justify-content: center; }
+  .travel-details h3 { text-align: center; }
   .travel-details p, .travel-list { font-size: 1rem; }
   .travel-details article + article { padding-top: 2rem; border-top: 1px solid #65431e40; }
 }
@@ -568,12 +559,27 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   font: 1rem/1.6 'Faculty Glyphic', Georgia, serif;
 }
 .schedule-rsvp > img { width: 44px; margin: 0 auto .8rem; }
-.schedule-rsvp h3, .embroidery-footer .footer-invitation {
+.schedule-rsvp h3 {
   color: var(--burgundy);
   font: 1.875rem/1.3 'Miniver', Georgia, serif;
   text-wrap: balance;
 }
-.schedule-rsvp h3 { margin-bottom: 1.25rem; }
+.schedule-rsvp > p { margin: .5rem 0 1.25rem; }
+.buddymoon-invitation {
+  max-width: 36rem;
+  margin: 3.5rem auto 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid #65431e40;
+  scroll-margin-top: var(--menu-height, 96px);
+  font: 1rem/1.65 'Faculty Glyphic', Georgia, serif;
+  text-wrap: balance;
+}
+.buddymoon-invitation h3 {
+  color: var(--burgundy);
+  font: 1.5rem/1.3 'Miniver', Georgia, serif;
+}
+.buddymoon-invitation img { width: 11.5rem; margin: 0 auto .25rem; }
+.buddymoon-invitation p + p { margin-top: 1rem; }
 .embroidered-wedding .rsvp-cta {
   display: grid;
   place-items: center;
@@ -590,7 +596,7 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   text-decoration: none;
 }
 .rsvp-cta:hover { filter: brightness(1.12); }
-.embroidery-footer .rsvp-cta { margin-bottom: 2rem; }
+
 .schedule-rsvp details[open] .rsvp-cta,
 .schedule-rsvp details:not([open]) .rsvp-close {
   display: none;
@@ -669,3 +675,79 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   font: 1.5rem/1.3 'Miniver', Georgia, serif;
 }
 
+.embroidery-footer {
+  --footer-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: calc(var(--menu-height, 96px) + 3rem) 1.25rem 6.5rem;
+  color: #fff8e6;
+  background: #375d66 url("/wedding/boracay-palms.jpg") center / cover;
+}
+.embroidery-footer video,
+.embroidery-footer::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.embroidery-footer video {
+  z-index: -2;
+  object-fit: cover;
+  filter: contrast(1.12) brightness(1.07);
+}
+.embroidery-footer::before {
+  content: "";
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 52%, #072b3873 0%, #093c4d52 65%, #315d6c22 100%),
+    linear-gradient(155deg, #18526765, #15474861 65%, #7b734849);
+}
+.footer-invitation {
+  min-width: 0;
+  max-width: 100%;
+  font: 1.5rem/1.35 'Miniver', Georgia, serif;
+  text-shadow: 0 2px 7px #0b323e90;
+}
+.footer-invitation > img {
+  width: 3.5rem;
+  margin: 0 auto 1.4rem;
+  filter: brightness(0) invert(97%) sepia(14%) saturate(530%) hue-rotate(324deg) brightness(105%) drop-shadow(0 2px 2px #12373770);
+}
+.footer-invitation h2 {
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+  line-height: 1.3;
+  text-shadow: 0 1px 3px #0b323e50;
+}
+.footer-invitation h2 img {
+  width: clamp(18rem, 50vw, 29rem);
+  margin: .45em auto 0;
+  filter: drop-shadow(0 1px 1.5px #0b323e50);
+}
+.footer-invitation .rsvp-cta { margin-block: 2rem 2.2rem; text-shadow: none; }
+.footer-invitation p { font-size: clamp(1.3rem, 4vw, 1.65rem); }
+.embroidery-footer :focus-visible { outline-color: #fff8e6; }
+.footer-top,
+.video-toggle {
+  position: absolute;
+  bottom: var(--footer-bottom);
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  background: #08252ebd;
+  border: 1px solid #ffffff4d;
+  border-radius: 2rem;
+  font: .875rem/1.4 'Faculty Glyphic', Georgia, serif;
+}
+.footer-top { padding: 0 1.25rem; }
+.video-toggle { right: max(1.25rem, env(safe-area-inset-right)); width: 44px; cursor: pointer; }
+.footer-top:hover, .video-toggle:hover { background: #08252e; }
+
+@media (max-height: 700px) {
+  .footer-invitation > img { width: 2.5rem; margin-bottom: .75rem; }
+  .footer-invitation h2 img { width: 17rem; }
+  .footer-invitation .rsvp-cta { margin-block: 1rem; }
+}

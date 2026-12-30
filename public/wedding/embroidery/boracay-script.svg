@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 624 174" fill="none" stroke-linecap="round">
+  <title>Boracay!</title>
+  <defs>
+    <g id="stitch">
+      <path d="M1 1.7 9 9.7M1 9.7 9 1.7" stroke="#4e3726" stroke-opacity=".48" stroke-width="4"/>
+      <path d="M1 1 9 9" stroke="#dbc59c" stroke-width="4.1"/>
+      <path d="M1 1 9 9" stroke="#fff5da" stroke-width="3.4"/>
+      <path d="M1.4 .6 9.4 8.6" stroke="#fff" stroke-width="1.2"/>
+      <path d="M1 9.4 9 1.4" stroke="#ae8959" stroke-opacity=".55" stroke-width="4"/>
+      <path d="M1 9 9 1" stroke="#fff8e6" stroke-width="4.1"/>
+      <path d="M.4 8.4 8.4 .4" stroke="#fff" stroke-width="1.4"/>
+      <path d="M1.8 9.8 9.8 1.8" stroke="#f1ddb9" stroke-width=".5"/>
+    </g>
+  </defs>
+  <g transform="translate(0 0)">
+    <use href="#stitch" x="40"/>
+    <use href="#stitch" x="50"/>
+    <use href="#stitch" x="60"/>
+    <use href="#stitch" x="70"/>
+    <use href="#stitch" x="80"/>
+  </g>
+  <g transform="translate(0 10)">
+    <use href="#stitch" x="20"/>
+    <use href="#stitch" x="30"/>
+    <use href="#stitch" x="50"/>
+    <use href="#stitch" x="90"/>
+    <use href="#stitch" x="610"/>
+  </g>
+  <g transform="translate(0 20)">
+    <use href="#stitch" x="10"/>
+    <use href="#stitch" x="50"/>
+    <use href="#stitch" x="100"/>
+    <use href="#stitch" x="610"/>
+  </g>
+  <g transform="translate(0 30)">
+    <use href="#stitch" x="10"/>
+    <use href="#stitch" x="40"/>
+    <use href="#stitch" x="90"/>
+    <use href="#stitch" x="600"/>
+  </g>
+  <g transform="translate(0 40)">
+    <use href="#stitch" x="20"/>
+    <use href="#stitch" x="40"/>
+    <use href="#stitch" x="80"/>
+    <use href="#stitch" x="200"/>
+    <use href="#stitch" x="600"/>
+  </g>
+  <g transform="translate(0 50)">
+    <use href="#stitch" x="30"/>
+    <use href="#stitch" x="40"/>
+    <use href="#stitch" x="50"/>
+    <use href="#stitch" x="60"/>
+    <use href="#stitch" x="70"/>
+    <use href="#stitch" x="140"/>
+    <use href="#stitch" x="150"/>
+    <use href="#stitch" x="190"/>
+    <use href="#stitch" x="210"/>
+    <use href="#stitch" x="280"/>
+    <use href="#stitch" x="290"/>
+    <use href="#stitch" x="310"/>
+    <use href="#stitch" x="360"/>
+    <use href="#stitch" x="370"/>
+    <use href="#stitch" x="420"/>
+    <use href="#stitch" x="430"/>
+    <use href="#stitch" x="450"/>
+    <use href="#stitch" x="490"/>
+    <use href="#stitch" x="540"/>
+    <use href="#stitch" x="590"/>
+  </g>
+  <g transform="translate(0 60)">
+    <use href="#stitch" x="30"/>
+    <use href="#stitch" x="80"/>
+    <use href="#stitch" x="130"/>
+    <use href="#stitch" x="160"/>
+    <use href="#stitch" x="200"/>
+    <use href="#stitch" x="220"/>
+    <use href="#stitch" x="230"/>
+    <use href="#stitch" x="270"/>
+    <use href="#stitch" x="300"/>
+    <use href="#stitch" x="350"/>
+    <use href="#stitch" x="380"/>
+    <use href="#stitch" x="410"/>
+    <use href="#stitch" x="440"/>
+    <use href="#stitch" x="480"/>
+    <use href="#stitch" x="530"/>
+    <use href="#stitch" x="590"/>
+  </g>
+  <g transform="translate(0 70)">
+    <use href="#stitch" x="30"/>
+    <use href="#stitch" x="90"/>
+    <use href="#stitch" x="120"/>
+    <use href="#stitch" x="150"/>
+    <use href="#stitch" x="160"/>
+    <use href="#stitch" x="170"/>
+    <use href="#stitch" x="180"/>
+    <use href="#stitch" x="190"/>
+    <use href="#stitch" x="220"/>
+    <use href="#stitch" x="260"/>
+    <use href="#stitch" x="300"/>
+    <use href="#stitch" x="340"/>
+    <use href="#stitch" x="370"/>
+    <use href="#stitch" x="400"/>
+    <use href="#stitch" x="440"/>
+    <use href="#stitch" x="480"/>
+    <use href="#stitch" x="530"/>
+    <use href="#stitch" x="580"/>
+  </g>
+  <g transform="translate(0 80)">
+    <use href="#stitch" x="20"/>
+    <use href="#stitch" x="90"/>
+    <use href="#stitch" x="110"/>
+    <use href="#stitch" x="160"/>
+    <use href="#stitch" x="220"/>
+    <use href="#stitch" x="250"/>
+    <use href="#stitch" x="290"/>
+    <use href="#stitch" x="330"/>
+    <use href="#stitch" x="390"/>
+    <use href="#stitch" x="430"/>
+    <use href="#stitch" x="470"/>
+    <use href="#stitch" x="520"/>
+    <use href="#stitch" x="580"/>
+  </g>
+  <g transform="translate(0 90)">
+    <use href="#stitch" x="20"/>
+    <use href="#stitch" x="80"/>
+    <use href="#stitch" x="110"/>
+    <use href="#stitch" x="150"/>
+    <use href="#stitch" x="210"/>
+    <use href="#stitch" x="250"/>
+    <use href="#stitch" x="290"/>
+    <use href="#stitch" x="330"/>
+    <use href="#stitch" x="390"/>
+    <use href="#stitch" x="430"/>
+    <use href="#stitch" x="470"/>
+    <use href="#stitch" x="520"/>
+  </g>
+  <g transform="translate(0 100)">
+    <use href="#stitch" x="0"/>
+    <use href="#stitch" x="10"/>
+    <use href="#stitch" x="70"/>
+    <use href="#stitch" x="110"/>
+    <use href="#stitch" x="140"/>
+    <use href="#stitch" x="210"/>
+    <use href="#stitch" x="240"/>
+    <use href="#stitch" x="250"/>
+    <use href="#stitch" x="280"/>
+    <use href="#stitch" x="290"/>
+    <use href="#stitch" x="320"/>
+    <use href="#stitch" x="330"/>
+    <use href="#stitch" x="370"/>
+    <use href="#stitch" x="380"/>
+    <use href="#stitch" x="390"/>
+    <use href="#stitch" x="420"/>
+    <use href="#stitch" x="430"/>
+    <use href="#stitch" x="460"/>
+    <use href="#stitch" x="470"/>
+    <use href="#stitch" x="500"/>
+    <use href="#stitch" x="510"/>
+    <use href="#stitch" x="540"/>
+    <use href="#stitch" x="570"/>
+  </g>
+  <g transform="translate(0 110)">
+    <use href="#stitch" x="10"/>
+    <use href="#stitch" x="20"/>
+    <use href="#stitch" x="30"/>
+    <use href="#stitch" x="40"/>
+    <use href="#stitch" x="50"/>
+    <use href="#stitch" x="60"/>
+    <use href="#stitch" x="120"/>
+    <use href="#stitch" x="130"/>
+    <use href="#stitch" x="220"/>
+    <use href="#stitch" x="230"/>
+    <use href="#stitch" x="260"/>
+    <use href="#stitch" x="270"/>
+    <use href="#stitch" x="300"/>
+    <use href="#stitch" x="310"/>
+    <use href="#stitch" x="340"/>
+    <use href="#stitch" x="350"/>
+    <use href="#stitch" x="360"/>
+    <use href="#stitch" x="400"/>
+    <use href="#stitch" x="410"/>
+    <use href="#stitch" x="440"/>
+    <use href="#stitch" x="450"/>
+    <use href="#stitch" x="480"/>
+    <use href="#stitch" x="490"/>
+    <use href="#stitch" x="510"/>
+    <use href="#stitch" x="530"/>
+  </g>
+  <g transform="translate(0 120)">
+    <use href="#stitch" x="490"/>
+    <use href="#stitch" x="500"/>
+    <use href="#stitch" x="510"/>
+  </g>
+  <g transform="translate(0 130)">
+    <use href="#stitch" x="480"/>
+    <use href="#stitch" x="500"/>
+  </g>
+  <g transform="translate(0 140)">
+    <use href="#stitch" x="470"/>
+    <use href="#stitch" x="490"/>
+  </g>
+  <g transform="translate(0 150)">
+    <use href="#stitch" x="470"/>
+    <use href="#stitch" x="490"/>
+  </g>
+  <g transform="translate(0 160)">
+    <use href="#stitch" x="470"/>
+    <use href="#stitch" x="480"/>
+  </g>
+</svg>

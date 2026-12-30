@@ -6,6 +6,7 @@ function validAnswer(value: unknown) {
   const answer = value as Record<string, unknown>;
   return typeof answer.name === "string" && answer.name.length <= 150 &&
     [answer.dinner, answer.wedding].every(v => v === "Yes" || v === "No") &&
+    [undefined, "", "Interested", "Maybe", "No"].some(v => v === answer.buddymoon) &&
     typeof answer.dietary === "string" && answer.dietary.length <= 500;
 }
 
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
     const lookup = fields?.lookup === true;
     const review = fields?.review === true;
     const resend = fields?.resend === true;
+    const saving = !lookup && !review && !resend;
     const key = read("key");
     const id = read("id"), name = read("name"), email = read("email");
     const answers = fields?.answers;
@@ -37,12 +39,17 @@ export async function POST(request: Request) {
     if (review && !key) return badRequest();
     if (!key && (!name || name.length > 150)) return badRequest();
     if (!key && !lookup && (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) || email.length > 254)) return badRequest();
-    if (!lookup && !review && !resend && (!/^[a-f0-9-]{36}$/i.test(id) ||
+    if (saving && (!/^[a-f0-9-]{36}$/i.test(id) ||
       !Array.isArray(answers) || !answers.length || !answers.every(validAnswer))) return badRequest();
     // The previous deployment always emails the coordinator. Check before sending any guest data.
     const check = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10000) });
     const version = await check.json();
     if (!check.ok || version.camTest !== true || version.editableRsvp !== true) {
+      return new Response(null, { status: 503 });
+    }
+    // Older Apps Script deployments silently discard extra fields.
+    const askBuddymoon = version.buddymoonInterest === true;
+    if (saving && !askBuddymoon && answers.some((a: { buddymoon?: string }) => a.buddymoon)) {
       return new Response(null, { status: 503 });
     }
     const result = await fetch(url, {
@@ -57,12 +64,12 @@ export async function POST(request: Request) {
     if (reply.stale) return new Response(null, { status: 412 });
     if (resend && reply.requested) return Response.json({ requested: true });
     if (review && reply.answers) {
-      return Response.json({ answers: reply.answers, email: reply.email, revision: reply.revision },
+      return Response.json({ answers: reply.answers, email: reply.email, revision: reply.revision, askBuddymoon },
         { headers: { "Cache-Control": "no-store" } });
     }
     if (reply.alreadyReceived) return new Response(null, { status: 409 });
     if (lookup && Array.isArray(reply.names) && reply.names.length) {
-      return Response.json({ names: reply.names }, { headers: { "Cache-Control": "no-store" } });
+      return Response.json({ names: reply.names, askBuddymoon }, { headers: { "Cache-Control": "no-store" } });
     }
     if (lookup || !reply.saved) return new Response(null, { status: 502 });
     return Response.json({ saved: true });

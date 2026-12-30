@@ -60,10 +60,86 @@ const reservationBody = [
   "",
   ...reservationFields.map(field => field + ": "),
 ].join("\r\n");
-const reservationLink = `mailto:reservations.slbo@shangri-la.com?cc=boracayweddings@yahoo.com&subject=${encodeURIComponent(reservationSubject)}&body=${encodeURIComponent(reservationBody)}`;
+const reservationCc = "love.camandjon@gmail.com";
+const reservationLink = `mailto:reservations.slbo@shangri-la.com?cc=${reservationCc}&subject=${encodeURIComponent(reservationSubject)}&body=${encodeURIComponent(reservationBody)}`;
 
 function Artwork({ file, className = "" }: { file: string; className?: string }) {
   return <Image unoptimized src={`${assets}${file}.webp`} alt="" aria-hidden="true" width={1081} height={1081} className={`stitch-art ${className}`} />;
+}
+
+function ClosingVideo() {
+  const video = useRef<HTMLVideoElement>(null);
+  const manual = useRef<boolean | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const clip = video.current!;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+
+    function sync() {
+      if (visible && !document.hidden && (manual.current ?? !reducedMotion.matches)) {
+        // If autoplay is blocked, leave the poster and play button available.
+        void clip.play().catch(() => {});
+      } else {
+        clip.pause();
+      }
+    }
+    function preferenceChanged() {
+      manual.current = null;
+      sync();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(clip);
+    document.addEventListener("visibilitychange", sync);
+    reducedMotion.addEventListener("change", preferenceChanged);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reducedMotion.removeEventListener("change", preferenceChanged);
+      clip.pause();
+    };
+  }, []);
+
+  function togglePlayback() {
+    const clip = video.current!;
+    manual.current = clip.paused;
+    if (clip.paused) void clip.play().catch(() => setPlaying(false));
+    else clip.pause();
+  }
+
+  return (
+    <>
+      <video
+        ref={video}
+        aria-hidden="true"
+        muted loop playsInline preload="none"
+        poster="/wedding/boracay-palms.jpg"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={event => {
+          // Browsers may flag a skipped portrait source before loading the landscape clip.
+          const clip = event.currentTarget;
+          if (event.target === clip || event.target === clip.lastElementChild) setFailed(true);
+        }}
+      >
+        <source media="(max-aspect-ratio: 9/8)" src="/wedding/boracay-palms-portrait.mp4" type="video/mp4" />
+        <source src="/wedding/boracay-palms.mp4" type="video/mp4" />
+      </video>
+      {!failed && (
+        <button type="button" className="video-toggle" onClick={togglePlayback}
+          aria-label={playing ? "Pause background video" : "Play background video"}>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+            <path d={playing ? "M3 1H6V15H3ZM10 1H13V15H10Z" : "M3 1L15 8 3 15Z"} />
+          </svg>
+        </button>
+      )}
+    </>
+  );
 }
 
 const heartRows = [
@@ -149,7 +225,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
     const desktop = window.matchMedia("(min-width: 768px)");
     const hero = document.querySelector<HTMLElement>(".embroidered-hero")!;
     // Track page order even though RSVP comes last in the header.
-    const sections = Array.from(document.querySelectorAll<HTMLElement>(".embroidery-section, #rsvp"));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".embroidery-section, #rsvp, #buddymoon"));
     function update() {
       const edge = header.current?.offsetHeight ?? 0;
       // The scalloped hem extends below the hero's layout box.
@@ -157,7 +233,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
       const current = sections.filter(section => section.getBoundingClientRect().top <= edge + 32).pop();
       // The FAQ can be shorter than the screen, so its heading may never reach the header.
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      if (!pending.current) setActive(atEnd ? sections[sections.length - 1].id : current?.id ?? "top");
+      const activeSection = current?.id === "buddymoon" ? "schedule" : current?.id;
+      if (!pending.current) setActive(atEnd ? sections[sections.length - 1].id : activeSection ?? "top");
     }
     function settle() {
       pending.current = null;
@@ -325,6 +402,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="schedule-rsvp" id="rsvp">
             <Artwork file="Heart" />
             <h3>Will you be joining us?</h3>
+            <p>Kindly RSVP by <time dateTime="2027-05-15">May 15, 2027</time>.</p>
             <details ref={rsvp} id="rsvp-details">
               <summary>
                 <span className="rsvp-cta">RSVP</span>
@@ -333,6 +411,15 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <WeddingRsvp online={onlineRsvp} />
             </details>
           </div>
+          <section id="buddymoon" className="buddymoon-invitation" aria-labelledby="buddymoon-heading">
+            <h3 id="buddymoon-heading">
+              <Image unoptimized src={`${assets}buddymoon-script.svg`} alt="Buddymoon" width={784} height={174} />
+              in El Nido, Palawan
+            </h3>
+            <p><strong>November&nbsp;30 to December&nbsp;3, 2027</strong></p>
+            <p>Not ready to say goodbye? Join us for island hopping, hidden lagoons, and good company.</p>
+            <p>We’ll fly directly from Caticlan on November&nbsp;30. Let us know if you’re interested. No commitment needed!</p>
+          </section>
         </section>
 
         <section className="embroidery-section travel-section" id="travel" aria-labelledby="travel-heading">
@@ -348,7 +435,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>Arriving on <strong>Sunday, November 28</strong>? Allow time for your airport and boat transfers. Shangri-La check-in starts at <strong>2 PM</strong>, and the Island Sundowner begins at <strong>4:30 PM</strong>.</p>
             </section>
             <article>
-              <h3><Artwork file="palm" />Where to stay</h3>
+              <h3>Where to stay</h3>
               <p>We’ll be staying at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong>, where we’ll also be getting married. We’d love to have you stay with us!</p>
               <section className="stay-group" aria-labelledby="rooms-heading">
                 <h4 id="rooms-heading">Wedding rates</h4>
@@ -380,7 +467,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 </details>
                 <details className="travel-dropdown" id="booking-heading">
                   <summary>Booking instructions</summary>
-                  <p>Email <a href={reservationLink}>reservations.slbo@shangri-la.com</a> and copy boracayweddings@yahoo.com.</p>
+                  <p>Email <a href={reservationLink}>reservations.slbo@shangri-la.com</a> and copy {reservationCc}.</p>
                   <p><strong>Subject:</strong> {reservationSubject}</p>
                   <p>Please include:</p>
                   <ul className="travel-list">
@@ -397,7 +484,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               </section>
             </article>
             <article>
-              <h3><Artwork file="airplane" />Getting to Boracay</h3>
+              <h3>Getting to Boracay</h3>
               <h4>Flying to Manila (MNL)</h4>
               <p>Flying from the US? Explore suggested routes below. Check with your airline for current schedules.</p>
               {manilaFlights.map(({ city, origin, nonstop, connections }) => (
@@ -481,22 +568,21 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>Celebrating with you in Boracay is the greatest gift of all. Should you wish to contribute to our honeymoon fund, you can do so through <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
             </details>
           </div>
-          <div className="travel-details buddymoon-invitation">
-            <section className="reservation-details" aria-labelledby="buddymoon">
-              <h3 id="buddymoon">Buddymoon in El Nido, Palawan</h3>
-              <p>Not ready to say goodbye? Join us in El Nido from <strong>November 30 to December 3, 2027</strong>, for island hopping, hidden lagoons, and good company.</p>
-              <p>We’ll fly directly from Caticlan on November 30. Let us know if you’re interested. No commitment needed!</p>
-            </section>
-          </div>
         </section>
-        <footer className="embroidery-footer">
+      </div>
+      <footer id="closing" className="embroidery-footer">
+        <ClosingVideo />
+        <div className="footer-invitation">
           <Artwork file="Heart" />
-          <p className="footer-invitation">We hope to see you in Boracay!</p>
+          <h2>
+            We hope to see you in{" "}
+            <Image unoptimized src={`${assets}boracay-script.svg`} alt="Boracay!" width={624} height={174} />
+          </h2>
           <a className="rsvp-cta" href="#rsvp" onClick={() => navigateTo("rsvp")}>RSVP</a>
           <p>With love, Cam & Jon</p>
-          <a href="#top">Back to the top</a>
-        </footer>
-      </div>
+        </div>
+        <a className="footer-top" href="#top">Back to the top</a>
+      </footer>
     </main>
   );
 }

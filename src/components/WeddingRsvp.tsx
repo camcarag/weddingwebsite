@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-type Answer = { name: string; dinner: string; wedding: string; dietary: string };
+type Answer = { name: string; dinner: string; wedding: string; buddymoon?: string; dietary: string };
 type Existing = { email: string; revision: string; answers: Answer[]; key: string };
 
 async function requestRsvp(data: object) {
@@ -15,6 +15,7 @@ async function requestRsvp(data: object) {
 
 export default function WeddingRsvp({ online }: { online: boolean }) {
   const [guests, setGuests] = useState<string[]>([]);
+  const [askBuddymoon, setAskBuddymoon] = useState(false);
   const [existing, setExisting] = useState<Existing>();
   const [recover, setRecover] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -41,9 +42,10 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
       try {
         const response = await requestRsvp({ review: true, key });
         if (!response.ok) throw new Error();
-        const result: Existing = await response.json();
+        const result: Existing & { askBuddymoon: boolean } = await response.json();
         if (!active) return;
         setExisting({ ...result, key });
+        setAskBuddymoon(result.askBuddymoon);
         setGuests(result.answers.map(answer => answer.name));
         setRecover(false);
         sessionStorage.removeItem("pendingRsvp");
@@ -78,6 +80,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
         name,
         dinner: data[`dinner-${index}`],
         wedding: data[`wedding-${index}`],
+        buddymoon: data[`buddymoon-${index}`],
         dietary: data[`dietary-${index}`],
       }));
       const response = await requestRsvp({
@@ -102,7 +105,10 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
       if (!response.ok) throw new Error();
       const result = await response.json();
       if (result.requested) setMessage("If the details match, we’ll send a copy and private edit link to the original contact email.");
-      else if (result.names) setGuests(result.names);
+      else if (result.names) {
+        setAskBuddymoon(result.askBuddymoon);
+        setGuests(result.names);
+      }
       else if (result.saved) setMessage("Thank you! We’ve saved your RSVP. We’ll email you a copy with a private link to make changes.");
       else throw new Error();
     } catch {
@@ -150,6 +156,17 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
                 </select>
               </label>
             ))}
+            {askBuddymoon && (
+              <label>Buddymoon in El Nido (optional)
+                <small>November 30 to December 3. No commitment needed!</small>
+                <select name={`buddymoon-${index}`} defaultValue={existing?.answers[index].buddymoon ?? ""}>
+                  <option value="">Interested in joining us?</option>
+                  <option value="Interested">Yes, I’m interested</option>
+                  <option value="Maybe">Maybe</option>
+                  <option value="No">No, thanks</option>
+                </select>
+              </label>
+            )}
             <label>Dietary requirements (optional)
               <textarea name={`dietary-${index}`} defaultValue={existing?.answers[index].dietary} maxLength={500} rows={2} />
             </label>
