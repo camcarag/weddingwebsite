@@ -1,0 +1,93 @@
+.page {
+  --hem-space: clamp(5rem, 16svh, 9rem);
+  padding-bottom: var(--hem-space);
+  overflow: clip;
+  color: var(--ink);
+  text-align: center;
+  font: 1rem/1.5 'Faculty Glyphic', Georgia, serif;
+}
+
+.page .panel {
+  --burda-height: var(--hem-space);
+  min-height: calc(100svh - var(--hem-space));
+  padding: clamp(1.5rem, 6svh - 1rem, 2.75rem) 1.5rem;
+  display: grid;
+  place-items: center;
+}
+
+.invitation {
+  position: relative;
+  width: min(100%, 27rem);
+  min-width: 0;
+}
+
+.sun {
+  width: clamp(5.25rem, 14svh, 8.25rem);
+  margin: 0 auto;
+}
+
+.welcome {
+  font: clamp(1.125rem, 5.2vw, 1.55rem)/1.35 'Miniver', Georgia, serif;
+  text-wrap: balance;
+}
+
+.form {
+  margin: clamp(1.5rem, 4.5svh, 2.5rem) auto 0;
+  width: min(100%, 19rem);
+}
+
+.form input,
+.form button {
+  min-height: 3.25rem;
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  text-align: center;
+}
+
+.form input {
+  width: 100%;
+  background: #fff9e9bf;
+  border: 1px solid #88623c;
+  color: var(--ink);
+}
+
+.form input::placeholder { color: #755435; }
+.form input[aria-invalid="true"] { border-color: var(--burgundy); }
+.form :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; }
+
+.form button {
+  margin-top: 1rem;
+  background: var(--burgundy);
+  color: var(--cream);
+  width: min(100%, 10rem);
+  font-size: 1.125rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.form button:hover { filter: brightness(1.12); }
+
+.error {
+  margin-top: .75rem;
+  color: var(--burgundy);
+  font-size: .9375rem;
+  text-wrap: balance;
+}
+
+.heart {
+  width: 2.75rem;
+  margin: clamp(1.25rem, 4svh, 2rem) auto 0;
+}
+
+@media (max-width: 767px) {
+  .panel :global(.island-stitches .bud) { display: none; }
+  .panel :global(.island-stitches .bloom) { top: 12%; }
+  .panel :global(.island-stitches .sprig) { top: 92%; }
+}
+
+@media (max-height: 700px) {
+  .sun { width: 4.75rem; }
+  .invitation h1 { max-width: 21rem; margin-inline: auto; }
+  .form { margin-top: 1.25rem; }
+  .heart { margin-top: 1rem; }
+}

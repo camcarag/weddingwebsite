@@ -1,3 +1,4 @@
+import burda from "../../../public/wedding/hero/pina-burda.webp";
 import { vineChart, vineRise, vineStep } from "./burdaVines";
 
 // Blossom centers on the 960 × 224 hem, with optional sizes for shorter stems.
@@ -201,7 +202,7 @@ export function Burda() {
           <use href="#thread-floret" x="-35" y="-35" />
         </g>
         <g id="burda-tile">
-          <image href="/wedding/hero/pina-burda.webp" width="960" height="224"
+          <image href={burda.src} width="960" height="224"
             clipPath="url(#burda-edge)" filter="url(#burda-threads)" />
           <use href="#thread-vines" transform={`scale(${vineStep / 10} ${vineRise / 10})`} />
           {blossoms.map(([x, y, size = 1]) => (

@@ -202,7 +202,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
   }, [menuOpen]);
 
   return (
-    <main className="embroidered-wedding" id="top">
+    <main className="wedding-fabric embroidered-wedding" id="top">
       <a className="wedding-skip" href="#schedule">Skip to the schedule</a>
       <header ref={header} className="embroidery-header" data-scrolled={scrolled}>
         <a className="mobile-home" href="#top" onClick={() => setMenuOpen(false)}>
@@ -236,7 +236,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
         </nav>
       </header>
 
-      <section className="embroidered-hero" aria-labelledby="couple-heading">
+      <section className="pina-panel embroidered-hero" aria-labelledby="couple-heading">
         <IslandStitches />
         <Burda />
         <div className="couple-photo">
@@ -248,7 +248,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
         <p className="wedding-date">November 28 – 29, 2027<br />Boracay Island, Philippines</p>
       </section>
 
-      <div className="mustard-sections">
+      <div className="mustard-linen mustard-sections">
         <section className="embroidery-section schedule-section" id="schedule" aria-labelledby="schedule-heading">
           <h2 id="schedule-heading" className="stitched-heading">
             <HeadingStitches />
