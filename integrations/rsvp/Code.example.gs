@@ -1,9 +1,11 @@
 // Install in the RSVP sheet via Extensions > Apps Script.
 const spreadsheetId = 'YOUR_SPREADSHEET_ID';
 const recipient = 'YOUR_TEST_EMAIL';
-const columns = ['Response ID', 'Received', 'Guest', 'Email', 'Island Sundowner', 'Wedding day', 'Dietary requirements', 'Coordinator email', 'Guest email', 'Revision', 'Website', 'Buddymoon interest'];
+const columns = ['Response ID', 'Received', 'Guest', 'Email', 'Sunset Salu-Salo', 'Wedding day', 'Dietary requirements', 'Coordinator email', 'Guest email', 'Revision', 'Website', 'Buddymoon interest'];
 
-function ensureBuddymoonColumn(sheet) {
+function ensureRsvpHeaders(sheet) {
+  const eventHeader = sheet.getRange(1, 5);
+  if (eventHeader.getDisplayValue() === 'Island Sundowner') eventHeader.setValue(columns[4]);
   const header = sheet.getRange('L1');
   if (header.getDisplayValue() === columns[11]) return;
   if (!sheet.getRange(1, 12, sheet.getLastRow(), 1).isBlank()) throw new Error('Check RSVP column L');
@@ -20,7 +22,7 @@ function setup() {
     sheet.getRange('A1:L1').setFontWeight('bold');
     sheet.autoResizeColumns(1, columns.length);
   } else {
-    ensureBuddymoonColumn(sheet);
+    ensureRsvpHeaders(sheet);
   }
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('RSVP_SECRET')) props.setProperty('RSVP_SECRET', Utilities.getUuid() + Utilities.getUuid());
@@ -38,7 +40,7 @@ function deliver(sheet, rows) {
   const first = rows[0].values;
   const summary = rows.map(({values}) => [
     values[2],
-    'Island Sundowner · Nov 28: ' + (values[4] === 'Yes' ? 'Attending' : 'Unable to attend'),
+    columns[4] + ' · Nov 28: ' + (values[4] === 'Yes' ? 'Attending' : 'Unable to attend'),
     'Wedding day · Nov 29: ' + (values[5] === 'Yes' ? 'Attending' : 'Unable to attend'),
     ...(values[11] ? ['Buddymoon interest · El Nido, Nov 30 to Dec 3 (nonbinding): ' + values[11]] : []),
     'Dietary requirements: ' + (values[6] || 'None specified')
@@ -110,7 +112,7 @@ function doPost(event) {
   try {
     const book = SpreadsheetApp.openById(spreadsheetId);
     const sheet = book.getSheetByName('RSVPs');
-    ensureBuddymoonColumn(sheet);
+    ensureRsvpHeaders(sheet);
     const existing = sheet.getDataRange().getDisplayValues().slice(1)
       .map((values, i) => ({values, number: i + 2})).filter(row => row.values[0]);
     const names = data.key ? null : invitation(book, data.name);
@@ -197,7 +199,7 @@ function retryPending() {
   if (!lock.tryLock(5000)) return;
   try {
     const sheet = SpreadsheetApp.openById(spreadsheetId).getSheetByName('RSVPs');
-    ensureBuddymoonColumn(sheet);
+    ensureRsvpHeaders(sheet);
     const pending = new Map();
     sheet.getDataRange().getDisplayValues().slice(1).forEach((values, i) => {
       if (values[7] !== 'Pending' && values[8] !== 'Pending') return;

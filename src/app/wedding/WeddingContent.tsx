@@ -338,7 +338,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <h3>
                 <Image unoptimized src={`${assets}SundayNov28.webp`} alt="Sunday, November 28" width={800} height={98} />
               </h3>
-              <h4 className="schedule-event-title">Island Sundowner</h4>
+              <h4 className="schedule-event-title">Sunset Salu-Salo</h4>
               <p className="schedule-venue">Discovery Shores Boracay</p>
               <p className="schedule-detail"><strong>4:30 PM · Sunset Gathering</strong>Join us on White Beach for one of Boracay’s famous sunsets.</p>
               <p className="schedule-detail"><strong>After Sunset · Filipino Boodle Fight</strong>Gather around for a traditional Filipino feast, served on banana leaves and enjoyed with your hands!</p>
@@ -360,7 +360,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 />
               </details>
               <details>
-                <summary>Getting to the Island Sundowner</summary>
+                <summary>Getting to the Sunset Salu-Salo</summary>
                 <p>We’ll share the shuttle schedule here closer to the wedding.</p>
               </details>
             </article>
@@ -432,7 +432,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             <section className="reservation-details" aria-labelledby="arrival-heading">
               <h3 id="arrival-heading">When to arrive</h3>
               <p>We recommend arriving by <strong>Saturday, November 27</strong>, to settle in before the festivities. Let us know if you’re coming early. We may plan a little something!</p>
-              <p>Arriving on <strong>Sunday, November 28</strong>? Allow time for your airport and boat transfers. Shangri-La check-in starts at <strong>2 PM</strong>, and the Island Sundowner begins at <strong>4:30 PM</strong>.</p>
+              <p>Arriving on <strong>Sunday, November 28</strong>? Allow time for your airport and boat transfers. Shangri-La check-in starts at <strong>2 PM</strong>, and the Sunset Salu-Salo begins at <strong>4:30 PM</strong>.</p>
             </section>
             <article>
               <h3>Where to stay</h3>
@@ -480,7 +480,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <section className="stay-group white-beach-options" aria-labelledby="white-beach-heading">
                 <h4 id="white-beach-heading">Prefer to stay on White Beach?</h4>
                 <p>We recommend <strong>Station 1</strong> for its quieter beachfront and proximity to restaurants and nightlife.</p>
-                <p>Consider <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Island Sundowner, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
+                <p>Consider <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
               </section>
             </article>
             <article>

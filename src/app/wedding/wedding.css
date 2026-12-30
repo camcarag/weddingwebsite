@@ -108,8 +108,19 @@
 .wedding-faqs details{border-bottom:1px solid #65431e40}
 .wedding-faqs summary{font-size:17px;line-height:1.6;cursor:pointer;list-style:none;padding:21px 30px 21px 0;position:relative}
 .wedding-faqs summary::-webkit-details-marker{display:none}
-.wedding-faqs summary::after{content:'+';position:absolute;right:2px;top:19px;font-family:Georgia,serif;font-size:25px;color:var(--burgundy)}
-.wedding-faqs details[open] summary::after{content:'−'}
+.wedding-faqs summary::before,
+.wedding-faqs summary::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 14px;
+  border-top: 2px solid var(--burgundy);
+  border-radius: 1px;
+  transform: translateY(-50%);
+}
+.wedding-faqs summary::before { transform: translateY(-50%) rotate(90deg); }
+.wedding-faqs details[open] summary::before { display: none; }
 .wedding-faqs p{padding:0 20px 24px 0}
 .wedding-faqs a, .wedding-event details a { text-decoration: underline; }
 @media (max-width: 600px) {

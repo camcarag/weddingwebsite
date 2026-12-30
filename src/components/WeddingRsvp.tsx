@@ -147,7 +147,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
         {guests.map((guest, index) => (
           <fieldset className="rsvp-guest" key={index}>
             <legend>{guest}</legend>
-            {([["dinner", "Island Sundowner · November 28"], ["wedding", "Wedding day · November 29"]] as const).map(([key, label]) => (
+            {([["dinner", "Sunset Salu-Salo · November 28"], ["wedding", "Wedding day · November 29"]] as const).map(([key, label]) => (
               <label key={key}>{label}
                 <select name={`${key}-${index}`} required defaultValue={existing?.answers[index][key] ?? ""}>
                   <option value="" disabled>Select a response</option>
