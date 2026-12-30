@@ -63,6 +63,11 @@ const reservationBody = [
 const reservationCc = "love.camandjon@gmail.com";
 const reservationLink = `mailto:reservations.slbo@shangri-la.com?cc=${reservationCc}&subject=${encodeURIComponent(reservationSubject)}&body=${encodeURIComponent(reservationBody)}`;
 
+function ManilaMapLink({ children, area = "Bonifacio Global City" }: { children: string; area?: string }) {
+  const query = encodeURIComponent(`${children}, ${area}, Metro Manila, Philippines`);
+  return <a href={`https://www.google.com/maps/search/?api=1&query=${query}`}><strong>{children}</strong></a>;
+}
+
 function Artwork({ file, className = "" }: { file: string; className?: string }) {
   return <Image unoptimized src={`${assets}${file}.webp`} alt="" aria-hidden="true" width={1081} height={1081} className={`stitch-art ${className}`} />;
 }
@@ -436,25 +441,30 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </section>
             <article>
               <h3>Where to stay</h3>
-              <p>We’ll be staying at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong>, where we’ll also be getting married. We’d love to have you stay with us!</p>
+              <p>We’re getting married at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong> and would love for you to spend the weekend with us!</p>
               <section className="stay-group" aria-labelledby="rooms-heading">
                 <h4 id="rooms-heading">Wedding rates</h4>
-                <p>Special wedding rates are available <strong>November 26 to December 2, 2027</strong>, with a <strong>two-night minimum</strong>.</p>
+                <p>Our special rates are available from <strong>November 26 to December 2, 2027</strong>, with a <strong>two-night minimum</strong>.</p>
                 <details className="travel-dropdown">
-                  <summary>Room rates &amp; inclusions</summary>
+                  <summary>Rates &amp; what’s included</summary>
                   <table className="guest-rates">
                     <thead><tr><th scope="col">Room type</th><th scope="col">Nightly total</th></tr></thead>
                     <tbody>{roomRates.map(([room, rate]) => (
                       <tr key={room}><th scope="row">{room}</th><td>₱{rate}<br /><small>≈ {approximateUsd(rate)}</small></td></tr>
                     ))}</tbody>
                   </table>
-                  <p>The <strong>Seaview Suite</strong> includes butler service.</p>
+                  <p>Deluxe Rooms, Premier Seaview Rooms and Seaview Suites include the following perks for two adults and up to two children.</p>
+                  <ul className="travel-list">
+                    <li><strong>Breakfast</strong> for adults and children ages 5 and under.</li>
+                    <li><strong>Round-trip land and speedboat transfers</strong> from Caticlan Airport for adults and children ages 11 and under.</li>
+                  </ul>
+                  <p>The <strong>Seaview Suite</strong> also includes butler service.</p>
                   <p>An extra guest is ₱4,289.25 (about {approximateUsd("4,289.25")}) per night.</p>
                   <p className="exchange-note">USD estimates use <a href="https://www.bsp.gov.ph/statistics/external/day99_data.aspx">₱{pesosPerUsd} per US$1 (BSP, Dec 23, 2026)</a>. The rate may change before you pay.</p>
                   <p><a href="/wedding/room-rates.png">View the hotel’s full rate sheet and inclusions</a></p>
                 </details>
                 <details className="travel-dropdown">
-                  <summary>Room capacity</summary>
+                  <summary>How many guests per room?</summary>
                   <p>Children are ages 11 and under.</p>
                   <dl>
                     <dt>Deluxe Room, Deluxe Seaview Room, Premier Seaview Room, and Seaview Suite</dt>
@@ -463,30 +473,32 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                     <dd>2 adults and 2 children, 3 adults and 1 child, or 4 adults only.</dd>
                   </dl>
                   <p>There’s an extra charge for each adult after the first two. Connecting rooms are subject to availability.</p>
-                  <p>Need a roommate? Let us know!</p>
+                  <p>Looking for a roommate? Let us know and we’ll help you find one!</p>
                 </details>
                 <details className="travel-dropdown" id="booking-heading">
-                  <summary>Booking instructions</summary>
+                  <summary>How to book</summary>
                   <p>Email <a href={reservationLink}>reservations.slbo@shangri-la.com</a> and copy {reservationCc}.</p>
                   <p><strong>Subject:</strong> {reservationSubject}</p>
                   <p>Please include:</p>
                   <ul className="travel-list">
                     {reservationFields.map(field => <li key={field}>{field}</li>)}
                   </ul>
-                  <p>No upfront payment is required. Shangri-La will email you a secure credit card payment link <strong>120 days before check-in</strong>, when payment is due.</p>
+                  <p>No upfront payment needed! Shangri-La will email you a secure payment link <strong>120 days before check-in</strong>, when payment is due.</p>
                 </details>
-                <p className="villa-note"><strong>Prefer a villa?</strong> Wedding rates don’t apply to villas. For prices and availability, <a href="https://www.shangri-la.com/boracay/boracayresort/rooms-suites/">browse Shangri-La’s villas</a> or <a href="mailto:reservations.slbo@shangri-la.com">email the resort</a>.</p>
+                <p className="villa-note"><strong>Prefer a villa?</strong> Villas aren’t included in our wedding rates. <a href="https://www.shangri-la.com/boracay/boracayresort/rooms-suites/">Browse your options</a> or <a href="mailto:reservations.slbo@shangri-la.com">contact the resort directly</a>.</p>
               </section>
               <section className="stay-group white-beach-options" aria-labelledby="white-beach-heading">
                 <h4 id="white-beach-heading">Prefer to stay on White Beach?</h4>
-                <p>We recommend <strong>Station 1</strong> for its quieter beachfront and proximity to restaurants and nightlife.</p>
-                <p>Consider <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
+                <p>We love <strong>Station 1</strong> for its quieter stretch of beach and easy access to restaurants and nightlife.</p>
+                <p>Our picks are <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll be hosting the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
               </section>
             </article>
             <article>
               <h3>Getting to Boracay</h3>
-              <h4>Flying to Manila (MNL)</h4>
-              <p>Flying from the US? Explore suggested routes below. Check with your airline for current schedules.</p>
+              <p><strong>Manila → Caticlan → Boracay</strong><br />Getting to paradise takes a little extra effort, but trust us, it’s worth it!</p>
+              <p>Flying from the US? <a href="https://flights.philippineairlines.com/en-us/flights-to-boracay-caticlan">Philippine Airlines</a> lets you book both flights on one ticket, with a layover in Manila. Choose <strong>Boracay (Caticlan, MPH)</strong> as your destination.</p>
+              <h4>Step 1. Fly to Manila (MNL)</h4>
+              <p>Here are a few routes from the US. Check with your airline for the latest schedules.</p>
               {manilaFlights.map(({ city, origin, nonstop, connections }) => (
                 <details className="travel-dropdown" key={origin}>
                   <summary>From {city} ({origin})</summary>
@@ -504,19 +516,17 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   </ul>
                 </details>
               ))}
-              <h4>Flying to Caticlan (MPH)</h4>
-              <p><strong>Caticlan Airport (MPH)</strong> is the closest airport to Boracay, about a <strong>45-minute flight</strong> from Manila.</p>
-              <p>Connect the same day or spend a night or two exploring Manila.</p>
-              <p>These airlines fly daily from Manila to Caticlan.</p>
+              <h4>Step 2. Fly to Caticlan (MPH)</h4>
+              <p>From Manila, it’s a <strong>45-minute flight</strong> to Caticlan, the closest airport to Boracay. Connect the same day or spend a night or two exploring Manila. Check out <a href="#manila">our recommendations in the FAQ</a>!</p>
               <ul className="travel-list">
                 <li><a href="https://www.philippineairlines.com/">Philippine Airlines</a></li>
                 <li><a href="https://www.cebupacificair.com/">Cebu Pacific Air</a></li>
                 <li><a href="https://www.airasia.com/en/gb">AirAsia</a></li>
               </ul>
-              <h4>Getting to the island</h4>
-              <p>From Caticlan Airport, it’s a <strong>5- to 10-minute drive</strong> to the jetty, then a short boat ride to Boracay. Your hotel can help arrange both transfers.</p>
+              <h4>Step 3. Take a boat to Boracay</h4>
+              <p>From Caticlan Airport, it’s a <strong>5- to 10-minute drive</strong> to the jetty, followed by a short boat ride to Boracay. Your hotel can help arrange both.</p>
               <h4>Staying at Shangri-La?</h4>
-              <p>Shangri-La will take you from the airport to its private <strong>Mabuhay Lounge</strong>. From there, it’s a <strong>10-minute speedboat ride</strong> to the resort.</p>
+              <p>The resort will take you from the airport to its private <strong>Mabuhay Lounge</strong>. From there, you’re just a <strong>10-minute speedboat ride</strong> away (White Lotus style 😎)!</p>
               <h4>Need an airport transfer?</h4>
               <p>These companies offer shared and private door-to-door transfers.</p>
               <ul className="travel-list">
@@ -524,7 +534,10 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li><a href="https://www.southwesttours.com.ph/">Southwest Travel &amp; Tours</a></li>
                 <li><a href="https://www.myboracayguide.com/">MyBoracayGuide</a></li>
               </ul>
-              <p>Feel free to message either of us if you’d like help planning your trip!</p>
+              <h4>Getting around Boracay</h4>
+              <p>Hop on your hotel’s <strong>complimentary shuttle</strong> or flag down an e-trike! Shangri-La’s shuttle runs to and from D’Mall on White Beach.</p>
+              <p>We’d budget <strong>around ₱300 (~{approximateUsd("300")}) each way</strong> for a private e-trike between Shangri-La and White Beach. Trips within Stations 1 to 3 are usually cheaper. Confirm the fare before hopping in!</p>
+              <p><strong>Still have questions? Just message Cam or Jon!</strong></p>
             </article>
           </div>
         </section>
@@ -556,22 +569,41 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             <details>
               <summary>What should I pack?</summary>
               <p>Swimwear, light layers, sunscreen, sunglasses, insect repellent, and shoes suitable for grass and sand.</p>
-              <p>Bring some <strong>cash in Philippine pesos</strong>, preferably in small bills. Many local vendors don’t accept credit cards. You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
+              <p>Most major hotels and restaurants accept credit cards, but we highly recommend carrying <strong>cash in Philippine pesos</strong>, especially outside Manila. Small bills come in handy! You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
               <p>Save a little suitcase space for <em>pasalubong</em> (gifts to bring home)!</p>
+            </details>
+            <details className="manila-guide">
+              <summary>Where should I stay and eat in Manila?</summary>
+              <h3 id="manila">Where to stay</h3>
+              <p>We’d stay in <strong>Bonifacio Global City (BGC)</strong>. It’s easy to explore on foot and reminds us a little of Singapore.</p>
+              <p>Our pick is <ManilaMapLink>Shangri-La The Fort</ManilaMapLink>. It’s right in the middle of the action, with comfy rooms and a great breakfast spread. The hotel’s incredible gym, <a href="https://www.shangri-la.com/manila/shangrilaatthefort/health-leisure/health-club/">Kerry Sports Manila</a>, is Jon’s favorite place in the city (LOL)! <ManilaMapLink>Grand Hyatt Manila</ManilaMapLink> is another great option.</p>
+              <h3>Casual eats <span>₱₱</span></h3>
+              <ul className="travel-list">
+                <li><ManilaMapLink>Manam</ManilaMapLink> is a must for Filipino comfort food! Order the crispy sisig and watermelon sinigang. If you’re there for breakfast, try the pork tocino.</li>
+                <li><ManilaMapLink>Wildflour</ManilaMapLink> is great for brunch. Grab a pastry for the road!</li>
+                <li><ManilaMapLink>Mendokoro Ramenba</ManilaMapLink> is Cam’s favorite ramen spot.</li>
+              </ul>
+              <h3>Worth the splurge <span>₱₱₱₱</span></h3>
+              <ul className="travel-list">
+                <li><ManilaMapLink>Gallery by Chele</ManilaMapLink> in BGC is our top pick. We loved it so much we went back for round two! Go for the tasting menu.</li>
+                <li><ManilaMapLink area="Rockwell Center, Makati">Hapag</ManilaMapLink> in Makati’s Rockwell Center serves a Filipino tasting menu featuring local ingredients.</li>
+                <li><ManilaMapLink area="Karrivin Plaza, Makati">Toyo Eatery</ManilaMapLink> in Makati is another favorite. It ranked No. 42 on the 2025 list of <a href="https://www.the50.com/stories/News/asias-50-best-restaurants-2025-1-50-the-list-revealed.html">Asia’s 50 Best Restaurants</a>.</li>
+              </ul>
             </details>
             <details>
               <summary>What should I do in Boracay?</summary>
               <ul className="travel-list">
                 <li>Treat yourself to a massage.</li>
                 <li>Order a <strong>ripe mango shake</strong>. It’s a must!</li>
-                <li>Walk the length of White Beach with powdery white sand between your toes.</li>
+                <li>Kick off your flip-flops and stroll along White Beach’s powder-soft sand.</li>
+                <li>Take a dip in Boracay’s famously shallow, calm waters.</li>
                 <li>Enjoy dinner by the water on White Beach.</li>
                 <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold!</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
                 <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat.</li>
                 <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach!</li>
               </ul>
-              <p><strong>Staying at Shangri-La?</strong> The resort offers <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">activities throughout the day</a>. We especially recommend dinner at <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, its clifftop seafood restaurant.</p>
+              <p><strong>Staying at Shangri-La?</strong> The breakfast buffet is S-tier. Trust us, it’s worth waking up for! Check out the resort’s <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">daily activities</a> and save a meal for <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, a clifftop seafood restaurant with epic views of Punta Bunga Beach.</p>
             </details>
             <details>
               <summary>Do you have a wedding registry?</summary>
