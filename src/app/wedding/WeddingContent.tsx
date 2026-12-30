@@ -566,6 +566,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li>Order a <strong>ripe mango shake</strong>. It’s a must!</li>
                 <li>Walk the length of White Beach.</li>
                 <li>Enjoy dinner by the water on White Beach.</li>
+                <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold!</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
                 <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat.</li>
                 <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach!</li>

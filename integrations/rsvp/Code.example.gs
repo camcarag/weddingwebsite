@@ -1,6 +1,7 @@
 // Install in the RSVP sheet via Extensions > Apps Script.
 const spreadsheetId = 'YOUR_SPREADSHEET_ID';
-const recipient = 'YOUR_TEST_EMAIL';
+const recipient = 'YOUR_COORDINATOR_EMAIL';
+const organizerCc = 'YOUR_WEDDING_EMAIL';
 const columns = ['Response ID', 'Received', 'Guest', 'Email', 'Sunset Salu-Salo', 'Wedding day', 'Dietary requirements', 'Coordinator email', 'Guest email', 'Revision', 'Website', 'Buddymoon interest', 'WhatsApp number'];
 
 function ensureRsvpHeaders(sheet) {
@@ -51,16 +52,16 @@ function deliver(sheet, rows) {
   ].join('\n')).join('\n\n');
   const updated = first[9] && first[9] !== first[0];
   const subject = updated ? 'Cam & Jon · Updated RSVP' : 'Cam & Jon · Wedding RSVP';
-  function send(index, column, address, body) {
+  function send(index, column, address, body, options = {}) {
     if (!rows.some(row => row.values[index] === 'Pending')) return;
     try {
-      MailApp.sendEmail(address, subject, body);
+      MailApp.sendEmail(address, subject, body, options);
       sheet.getRangeList(rows.map(row => column + row.number)).setValue('Sent');
     } catch (error) {
       console.warn('RSVP mail pending for column ' + column);
     }
   }
-  send(7, 'H', recipient, 'Contact: ' + first[3] + '\n\n' + summary);
+  send(7, 'H', recipient, 'Contact: ' + first[3] + '\n\n' + summary, { cc: organizerCc });
   if (first[10]) {
     const link = first[10] + '/wedding#edit=' + editKey(first[0]);
     send(8, 'I', first[3], [
@@ -79,7 +80,10 @@ function json(value) {
 }
 
 function doGet() {
-  return json({ camTest: recipient.includes('@') && recipient === 'YOUR_TEST_EMAIL', householdRsvp: true, editableRsvp: true, buddymoonInterest: true, whatsapp: true });
+  // The deployed website checks the legacy camTest flag before forwarding guest data.
+  const ready = recipient.includes('@') && organizerCc.includes('@') &&
+    recipient === 'YOUR_COORDINATOR_EMAIL' && organizerCc === 'YOUR_WEDDING_EMAIL';
+  return json({ camTest: ready, organizerCc: ready, householdRsvp: true, editableRsvp: true, buddymoonInterest: true, whatsapp: true });
 }
 
 function normalizeName(value) {
