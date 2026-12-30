@@ -594,6 +594,28 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   box-shadow: 0 1px 6px #43230940;
 }
 .attire-controls { display: flex; align-items: center; justify-content: space-between; }
+.beach-play {
+  color: var(--burgundy);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-wrap: balance;
+}
+.beach-play::before {
+  content: "";
+  display: inline-block;
+  margin-right: .35em;
+  border-block: .32em solid transparent;
+  border-left: .5em solid currentColor;
+}
+.beach-video { padding: .55rem; }
+.beach-video video {
+  display: block;
+  width: min(86vw, 46dvh, 25rem);
+  height: auto;
+  border-radius: .4rem;
+}
+.beach-video video.landscape { width: min(88vw, 146dvh, 60rem); }
 .schedule-rsvp {
   max-width: 30rem;
   margin: 4rem auto 0;

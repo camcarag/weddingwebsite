@@ -72,6 +72,70 @@ function Artwork({ file, className = "" }: { file: string; className?: string })
   return <Image unoptimized src={`${assets}${file}.webp`} alt="" aria-hidden="true" width={1081} height={1081} className={`stitch-art ${className}`} />;
 }
 
+const beachClips = {
+  swimming: {
+    file: "jon-boracay-2023",
+    link: "Here’s Jon in 2023!",
+    description: "Jon dancing in knee-deep water in Boracay in 2023",
+    width: 720,
+    height: 1280,
+  },
+  sailing: {
+    file: "paraw-sunset",
+    link: "Here we are with Cam’s parents!",
+    description: "Cam’s parents, Cam and Jon waving from a paraw at sunset in Boracay",
+    width: 1280,
+    height: 720,
+  },
+};
+
+function BeachVideo({ activity }: { activity: keyof typeof beachClips }) {
+  const { file, link, description, width, height } = beachClips[activity];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  function openVideo() {
+    const clip = video.current;
+    if (!clip || !dialog.current) return;
+    dialog.current.showModal();
+    clip.currentTime = 0;
+    // The native controls remain available if playback is blocked.
+    void clip.play().catch(() => {});
+  }
+
+  return (
+    <>
+      <button type="button" className="beach-play" aria-haspopup="dialog" onClick={openVideo}>
+        {link}
+      </button>
+      <dialog
+        className="attire-gallery beach-video"
+        ref={dialog}
+        aria-label={description}
+        onClose={() => video.current?.pause()}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <video
+          ref={video}
+          aria-label={description}
+          src={`/wedding/${file}.mp4`}
+          width={width}
+          height={height}
+          className={width > height ? "landscape" : undefined}
+          controls
+          playsInline
+          preload="none"
+        >
+          <track kind="captions" src={`/wedding/${file}.vtt`} srcLang="en" label="English" />
+        </video>
+        <button type="button" className="attire-close" aria-label="Close video" onClick={() => dialog.current?.close()}>×</button>
+      </dialog>
+    </>
+  );
+}
+
 function ClosingVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const manual = useRef<boolean | null>(null);
@@ -596,11 +660,11 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li>Treat yourself to a massage.</li>
                 <li>Order a <strong>ripe mango shake</strong>. It’s a must!</li>
                 <li>Kick off your flip-flops and stroll along White Beach’s powder-soft sand.</li>
-                <li>Take a dip in Boracay’s famously shallow, calm waters.</li>
+                <li>Take a dip in Boracay’s famously shallow, calm waters. <BeachVideo activity="swimming" /></li>
                 <li>Enjoy dinner by the water on White Beach.</li>
                 <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold!</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
-                <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat.</li>
+                <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat. <BeachVideo activity="sailing" /></li>
                 <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach!</li>
               </ul>
               <p><strong>Staying at Shangri-La?</strong> The breakfast buffet is S-tier. Trust us, it’s worth waking up for! Check out the resort’s <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">daily activities</a> and save a meal for <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, a clifftop seafood restaurant with epic views of Punta Bunga Beach.</p>
