@@ -27,6 +27,7 @@ function LookPhoto({ look }: { look: { file: string; label: string } }) {
 export default function AttireMoodboard({ board, src, alt }: Props) {
   const items = looks[board];
   const dialog = useRef<HTMLDialogElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [preview, setPreview] = useState<{ index: number; below: boolean } | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
 
@@ -93,7 +94,7 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
         <span className="attire-tap-tip">Tap a look to see it up close.</span>
       </figcaption>
 
-      {preview !== null && selected === null && (
+      {preview !== null && (
         <div className="attire-preview" data-below={preview.below} aria-hidden="true">
           <LookPhoto look={items[preview.index]} />
         </div>
@@ -103,7 +104,7 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
         ref={dialog}
         aria-label="Outfit gallery"
         className="attire-gallery"
-        onClose={() => { setSelected(null); setPreview(null); }}
+        onClose={() => setPreview(null)}
         onClick={event => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
@@ -112,16 +113,31 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
           if (event.key === "ArrowRight") step(1);
         }}
       >
-        <div className="attire-viewer">
-          <button className="attire-close" aria-label="Close gallery" type="button" onClick={() => dialog.current?.close()}>×</button>
+        <button className="attire-close" aria-label="Close gallery" type="button" onClick={() => dialog.current?.close()} />
+        <div
+          className="attire-viewer"
+          onTouchStart={event => {
+            const touch = event.touches[0];
+            swipeStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+          }}
+          onTouchEnd={event => {
+            const start = swipeStart.current;
+            swipeStart.current = null;
+            if (!start) return;
+            const touch = event.changedTouches[0];
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (Math.abs(dx) > Math.max(48, Math.abs(dy))) step(dx < 0 ? 1 : -1);
+          }}
+        >
           {selected !== null && <LookPhoto look={items[selected]} />}
-          <div className="attire-controls">
-            <button type="button" aria-label="Previous look" onClick={() => step(-1)}>←</button>
-            <span aria-live="polite" aria-atomic="true">
-              {selected !== null && <><span className="sr-only">{items[selected].label}, </span>{selected + 1} / {items.length}</>}
-            </span>
-            <button type="button" aria-label="Next look" onClick={() => step(1)}>→</button>
-          </div>
+        </div>
+        <div className="attire-controls">
+          <button type="button" aria-label="Previous look" onClick={() => step(-1)} />
+          <span aria-live="polite" aria-atomic="true">
+            {selected !== null && <><span className="sr-only">{items[selected].label}, </span>{selected + 1} / {items.length}</>}
+          </span>
+          <button type="button" aria-label="Next look" onClick={() => step(1)} />
         </div>
       </dialog>
     </figure>

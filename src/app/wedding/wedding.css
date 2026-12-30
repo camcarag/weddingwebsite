@@ -527,14 +527,6 @@
   .attire-hover-tip { display: inline; }
   .attire-tap-tip { display: none; }
 }
-.attire-preview, .attire-gallery {
-  background: linear-gradient(#f1e3bd73 0 0), var(--cream) url("../../../public/wedding/hero/pina-weave.webp") center / 480px;
-  border: 1px solid #fff6d9;
-  border-radius: .8rem;
-  box-shadow: 0 12px 44px #43230955;
-  padding: .55rem;
-  color: var(--ink);
-}
 .attire-preview {
   pointer-events: none;
   position: fixed;
@@ -550,7 +542,7 @@
   width: auto;
   max-width: min(43vw, 32rem);
   max-height: min(76dvh, calc(100dvh - 8rem));
-  border-radius: .4rem;
+  border-radius: 5px;
 }
 @media (max-width: 600px) {
   .attire-moodboard .attire-preview {
@@ -563,37 +555,83 @@
 html:has(.attire-gallery[open]) { overflow: hidden; }
 .attire-gallery {
   margin: auto;
-  max-height: 96dvh;
-  max-width: 96vw;
-  padding: 0;
+  max-height: 100dvh;
+  max-width: 100vw;
+  padding: 50px 0 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  color: #fff9ef;
 }
-.attire-gallery::backdrop { background: #22150ed1; }
-.attire-viewer {
-  position: relative;
-  padding: .55rem .55rem .2rem;
+.attire-gallery::backdrop {
+  background: rgb(23 20 17 / 78%);
+  backdrop-filter: blur(5px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .attire-gallery, .attire-gallery::backdrop {
+    opacity: 0;
+    transition: opacity .2s, display .2s allow-discrete, overlay .2s allow-discrete;
+  }
+  .attire-gallery[open], .attire-gallery[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .attire-gallery[open], .attire-gallery[open]::backdrop { opacity: 0; }
+  }
 }
 .attire-viewer img {
-  width: min(89vw, 52dvh, 38rem);
-  height: min(78dvh, 52rem);
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 40rem);
+  max-height: min(80dvh, 100dvh - 118px);
+  margin: auto;
+  border-radius: 5px;
+  touch-action: pan-y pinch-zoom;
 }
 .attire-gallery button {
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: var(--burgundy);
-  font: 1.6rem/1 Arial, sans-serif;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
 }
-.attire-gallery button:hover { background: #fff8dc; }
+.attire-gallery button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+@media (hover: hover) {
+  .attire-gallery button:hover { background: rgb(255 255 255 / 10%); }
+}
 .attire-close {
   position: absolute;
-  top: .85rem;
-  right: .85rem;
-  background: var(--cream);
-  box-shadow: 0 1px 6px #43230940;
+  top: 0;
+  right: -10px;
 }
-.attire-controls { display: flex; align-items: center; justify-content: space-between; }
+.attire-close::before, .attire-close::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 19px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.attire-close::after { transform: rotate(-45deg); }
+.attire-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 11.5rem;
+  margin: 6px auto 0;
+  font: .875rem/1.5 'Faculty Glyphic', sans-serif;
+  letter-spacing: .08em;
+}
+.attire-controls button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(135deg);
+}
+.attire-controls button:last-child::before { transform: rotate(-45deg); }
 .beach-play {
   color: var(--burgundy);
   cursor: pointer;
@@ -608,14 +646,14 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   border-block: .32em solid transparent;
   border-left: .5em solid currentColor;
 }
-.beach-video { padding: .55rem; }
+.beach-video { padding-bottom: 50px; }
 .beach-video video {
   display: block;
-  width: min(86vw, 46dvh, 25rem);
+  width: min(92vw, 56.25dvh - 66px, 25rem);
   height: auto;
-  border-radius: .4rem;
+  border-radius: 5px;
 }
-.beach-video video.landscape { width: min(88vw, 146dvh, 60rem); }
+.beach-video video.landscape { width: min(92vw, 177.78dvh - 208px, 60rem); }
 .schedule-rsvp {
   max-width: 30rem;
   margin: 4rem auto 0;

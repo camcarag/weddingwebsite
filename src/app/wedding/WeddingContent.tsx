@@ -130,7 +130,7 @@ function BeachVideo({ activity }: { activity: keyof typeof beachClips }) {
         >
           <track kind="captions" src={`/wedding/${file}.vtt`} srcLang="en" label="English" />
         </video>
-        <button type="button" className="attire-close" aria-label="Close video" onClick={() => dialog.current?.close()}>×</button>
+        <button type="button" className="attire-close" aria-label="Close video" onClick={() => dialog.current?.close()} />
       </dialog>
     </>
   );
