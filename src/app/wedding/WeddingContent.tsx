@@ -493,6 +493,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             <article>
               <h3>Where to stay</h3>
               <p>We’ll be staying at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong>, where we’re getting married. We’d love for you to join us there for the weekend!</p>
+              <p>Late November marks the start of Boracay’s high season, so we recommend <strong>booking your stay early</strong> to get your first choice of room.</p>
               <section className="stay-group" aria-labelledby="rooms-heading">
                 <h4 id="rooms-heading">Wedding rates</h4>
                 <p>Our special rates are available from <strong>November 26 to December 2, 2027</strong>, with a <strong>two-night minimum</strong>.</p>
