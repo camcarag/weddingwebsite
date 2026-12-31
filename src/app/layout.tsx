@@ -17,7 +17,25 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
+const preview = {
+  title: "Cam & Jon’s Wedding",
+  description: "Welcome to our wedding weekend!",
+  images: [{
+    url: "/cam-jon-link.jpg",
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: "Cam & Jon embroidered in burgundy on cream fabric",
+  }],
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.RSVP_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : `http://127.0.0.1:${process.env.PORT || 3000}`)),
+  openGraph: { ...preview, type: "website" },
+  twitter: { ...preview, card: "summary_large_image" },
   title: "Cam & Jon: Save the Date",
   description: "Save the date for our wedding.",
 };

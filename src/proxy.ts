@@ -3,6 +3,8 @@ import type { NextRequest } from "next/server";
 import { SITE_AUTH_COOKIE, isValidSiteAuthToken } from "@/lib/site-auth";
 
 export function proxy(request: NextRequest) {
+  // Messaging apps fetch this card without a guest session.
+  if (request.nextUrl.pathname === "/cam-jon-link.jpg") return NextResponse.next();
   const token = request.cookies.get(SITE_AUTH_COOKIE)?.value;
   if (isValidSiteAuthToken(token)) return NextResponse.next();
   return NextResponse.redirect(new URL("/login", request.url));
