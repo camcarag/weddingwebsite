@@ -395,8 +395,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p className="schedule-detail"><strong>4:30 PM · Sunset Gathering</strong>Join us on White Beach for one of Boracay’s famous sunsets.</p>
               <p className="schedule-detail"><strong>After Sunset · Filipino Boodle Fight</strong>Gather around for a traditional Filipino feast, served on banana leaves and enjoyed with your hands.</p>
               <details id="welcome-attire">
-                <summary>What to wear</summary>
-                <h5>Colorful Resort Chic</h5>
+                <summary><span>What to wear <em>Colorful Resort Chic</em></span></summary>
                 <p>Think bold colors, playful prints, and breezy silhouettes.</p>
                 <p><strong>For the ladies</strong><br />Flowy dresses, matching sets, and statement accessories.</p>
                 <AttireMoodboard
@@ -428,8 +427,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p className="schedule-detail"><strong>6 PM · Dinner Reception</strong>Punta Bunga Beach</p>
               <p className="schedule-detail"><strong>10 PM · After-Party</strong>Sagana Ballroom<br />We’ll move indoors to dance the night away!</p>
               <details id="wedding-attire">
-                <summary>What to wear</summary>
-                <h5>Island Formal</h5>
+                <summary><span>What to wear <em>Island Formal</em></span></summary>
                 <p><strong>For the ladies</strong><br />Elegant maxi dresses or gowns in light, flowing fabrics. Ankle-length hems work best on the sand.</p>
                 <AttireMoodboard
                   board="formal"
@@ -451,8 +449,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </article>
           </div>
           <section className="schedule-farewell" aria-labelledby="farewell-heading">
+            <time dateTime="2027-11-30">Tuesday, November 30</time>
             <h3 id="farewell-heading" lang="fil">Paalam</h3>
-            <p><strong><time dateTime="2027-11-30">Tuesday, November 30</time></strong></p>
             <p>Nothing formal planned for the morning! We’ll (try our best to) be at Shangri-La’s breakfast buffet to say goodbye to guests heading out.</p>
           </section>
           <div className="schedule-rsvp" id="rsvp">
