@@ -27,7 +27,7 @@ export default async function LoginPage({
         <Burda />
         <div className={styles.invitation}>
           <h1><Image src={names} alt="Cam & Jon" unoptimized preload /></h1>
-          <p className={styles.welcome}>Welcome to our wedding weekend!</p>
+          <p className={styles.welcome}>An island celebration awaits</p>
           <form action={login} className={styles.form}>
             <label className="sr-only" htmlFor="password">Guest password</label>
             <input
