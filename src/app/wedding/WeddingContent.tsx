@@ -538,6 +538,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <p>We love <strong>Station 1</strong> on White Beach for its quieter stretch of sand and easy access to restaurants and nightlife.</p>
                 <p>We recommend <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
                 <p>Let us know if you’re thinking of staying at Discovery Shores. We may be able to arrange a special group rate.</p>
+                <p>Another great beachfront option is <strong><a href="https://www.henann.com/henanncrystalsands/">Henann Crystal Sands</a></strong>, just a short walk from D’Mall.</p>
               </section>
             </article>
             <article>
