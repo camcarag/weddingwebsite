@@ -621,10 +621,12 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>Call <a href="tel:+639175396220">+63 917 539 6220</a> or <a href="tel:+639989885962">+63 998 988 5962</a> Monday through Friday, 10 AM to 6 PM (Philippine time).</p>
             </details>
             <details className="manila-guide">
-              <summary>Where should I stay and eat in Manila?</summary>
+              <summary>What are your recos for Manila?</summary>
               <h3 id="manila">Where to stay</h3>
               <p>We’d stay in <strong>Bonifacio Global City (BGC)</strong>. It’s easy to explore on foot and reminds us a little of Singapore.</p>
               <p>Our pick is <ManilaMapLink>Shangri-La The Fort</ManilaMapLink>. It’s right in the middle of the action, with comfy rooms and a great breakfast spread. The hotel’s incredible gym, <a href="https://www.shangri-la.com/manila/shangrilaatthefort/health-leisure/health-club/">Kerry Sports Manila</a>, is Jon’s favorite place in the city (LOL). <ManilaMapLink>Grand Hyatt Manila</ManilaMapLink> is another great option.</p>
+              <h3>Getting around Manila</h3>
+              <p>Before you arrive, <a href="https://www.grab.com/ph/download/">download Grab</a>, Southeast Asia’s version of Uber. We’d skip the taxis and book rides through the app.</p>
               <h3>Casual eats <span>₱₱</span></h3>
               <ul className="travel-list">
                 <li><ManilaMapLink>Manam</ManilaMapLink> is a must for Filipino comfort food. Order the crispy sisig and watermelon sinigang. If you’re there for breakfast, try the pork tocino.</li>
