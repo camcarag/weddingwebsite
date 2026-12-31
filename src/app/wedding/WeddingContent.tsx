@@ -253,6 +253,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
   const [active, setActive] = useState("top");
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
+  const welcome = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const rsvp = useRef<HTMLDetailsElement>(null);
   const pending = useRef<string | null>(null);
@@ -263,6 +264,25 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
     setActive(id);
     setMenuOpen(false);
   }
+
+  useEffect(() => {
+    const intro = welcome.current;
+    // When the intro is already on screen, it follows the hero's entrance.
+    if (!intro || intro.getBoundingClientRect().top < window.innerHeight) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    intro.dataset.reveal = "waiting";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      intro.dataset.reveal = "visible";
+      observer.disconnect();
+    });
+    observer.observe(intro);
+    return () => {
+      observer.disconnect();
+      delete intro.dataset.reveal;
+    };
+  }, []);
 
   useEffect(() => {
     function revealRsvp() {
@@ -378,6 +398,10 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
       </section>
 
       <div className="mustard-linen mustard-sections">
+        <div className="wedding-welcome" ref={welcome}>
+          <p>We can’t wait to share one of our favorite places with our favorite people.</p>
+          <p>We know it’s a long journey to Boracay for many of you, but we hope you’ll join us for a little island escape in good company.</p>
+        </div>
         <section className="embroidery-section schedule-section" id="schedule" aria-labelledby="schedule-heading">
           <h2 id="schedule-heading" className="stitched-heading">
             <HeadingStitches />

@@ -44,9 +44,16 @@
 /* Account for the embroidered y extending below the baseline. */
 .embroidery-header a[href="#travel"] .nav-art { translate: 0 3px; }
 .mustard-sections {
-  /* Clear the 108px scalloped hem before the Schedule anchor. */
+  /* Clear the 108px scalloped hem before the welcome message. */
   padding-top: 110px;
 }
+.wedding-welcome {
+  width: min(35rem, 100% - 3.5rem);
+  margin: calc(clamp(2rem, 5vw, 3rem) + 8px) auto 36px;
+  font: 1rem/1.6 'Faculty Glyphic', Georgia, serif;
+  text-wrap: balance;
+}
+.wedding-welcome p + p { margin-top: .875rem; }
 .couple-photo{position:relative;width:76%;max-width:450px;margin:0 auto}
 .couple-portrait{width:100%}
 .stitch-art{pointer-events:none;user-select:none}
@@ -159,6 +166,7 @@
   .embroidered-hero h1 { width: 89%; margin-top: 8px; margin-bottom: 7px; }
   .wedding-date { font-size: 17px; }
   .mustard-sections { padding-top: 92px; }
+  .wedding-welcome { margin-bottom: 28px; }
   .embroidery-section { padding: 62px 28px; }
   .schedule-section { padding-block: 28px 24px; }
   .stitched-heading { width: 218px; margin-bottom: 30px; }
@@ -372,7 +380,12 @@
   html:has(.embroidered-wedding) { scroll-behavior: smooth; }
   .couple-portrait { animation: portrait-in 850ms ease-out backwards; }
   .embroidered-hero h1 { animation: stitch-names 1s 800ms steps(64, end) backwards; }
-  .wedding-date { animation: date-in 550ms 1.5s ease-out backwards; }
+  .wedding-date { animation: soft-rise 550ms 1.5s ease-out backwards; }
+  .wedding-welcome { --intro-delay: 1.9s; }
+  .wedding-welcome[data-reveal="visible"] { --intro-delay: 0s; }
+  .wedding-welcome p { animation: soft-rise 700ms var(--intro-delay) ease-out backwards; }
+  .wedding-welcome p + p { animation-delay: calc(var(--intro-delay) + 160ms); }
+  .wedding-welcome[data-reveal="waiting"] p { animation: none; opacity: 0; }
 }
 
 @keyframes portrait-in {
@@ -382,7 +395,7 @@
   from { clip-path: polygon(0 0, -3% 0, 0 25%, -2% 50%, 0 75%, -3% 100%, 0 100%); }
   to { clip-path: polygon(0 0, 100% 0, 103% 25%, 101% 50%, 103% 75%, 100% 100%, 0 100%); }
 }
-@keyframes date-in {
+@keyframes soft-rise {
   from { opacity: 0; transform: translateY(8px); }
 }
 @media (prefers-reduced-motion: reduce) {
