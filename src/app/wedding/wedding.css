@@ -123,6 +123,7 @@
 .wedding-faqs summary::before { transform: translateY(-50%) rotate(90deg); }
 .wedding-faqs details[open] summary::before { display: none; }
 .wedding-faqs p{padding:0 20px 24px 0}
+.wedding-faqs p:has(+ .travel-list) { padding-bottom: 0; }
 .wedding-faqs a, .wedding-event details a { text-decoration: underline; }
 .manila-guide h3 {
   color: var(--burgundy);
@@ -653,7 +654,6 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   height: auto;
   border-radius: 5px;
 }
-.beach-video video.landscape { width: min(92vw, 177.78dvh - 208px, 60rem); }
 .schedule-rsvp {
   max-width: 30rem;
   margin: 4rem auto 0;

@@ -72,25 +72,8 @@ function Artwork({ file, className = "" }: { file: string; className?: string })
   return <Image unoptimized src={`${assets}${file}.webp`} alt="" aria-hidden="true" width={1081} height={1081} className={`stitch-art ${className}`} />;
 }
 
-const beachClips = {
-  swimming: {
-    file: "jon-boracay-2023",
-    link: "Here’s Jon in 2023.",
-    description: "Jon dancing in knee-deep water in Boracay in 2023",
-    width: 720,
-    height: 1280,
-  },
-  sailing: {
-    file: "paraw-sunset",
-    link: "Here we are with Cam’s parents.",
-    description: "Cam’s parents, Cam and Jon waving from a paraw at sunset in Boracay",
-    width: 1280,
-    height: 720,
-  },
-};
-
-function BeachVideo({ activity }: { activity: keyof typeof beachClips }) {
-  const { file, link, description, width, height } = beachClips[activity];
+function BeachVideo() {
+  const description = "Jon dancing in knee-deep water in Boracay in 2023";
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
 
@@ -106,7 +89,7 @@ function BeachVideo({ activity }: { activity: keyof typeof beachClips }) {
   return (
     <>
       <button type="button" className="beach-play" aria-haspopup="dialog" onClick={openVideo}>
-        {link}
+        Here’s Jon in 2023.
       </button>
       <dialog
         className="attire-gallery beach-video"
@@ -120,15 +103,14 @@ function BeachVideo({ activity }: { activity: keyof typeof beachClips }) {
         <video
           ref={video}
           aria-label={description}
-          src={`/wedding/${file}.mp4`}
-          width={width}
-          height={height}
-          className={width > height ? "landscape" : undefined}
+          src="/wedding/jon-boracay-2023.mp4"
+          width={720}
+          height={1280}
           controls
           playsInline
           preload="none"
         >
-          <track kind="captions" src={`/wedding/${file}.vtt`} srcLang="en" label="English" />
+          <track kind="captions" src="/wedding/jon-boracay-2023.vtt" srcLang="en" label="English" />
         </video>
         <button type="button" className="attire-close" aria-label="Close video" onClick={() => dialog.current?.close()} />
       </dialog>
@@ -414,14 +396,14 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <details id="welcome-attire">
                 <summary>What to wear</summary>
                 <h5>Colorful Resort Chic</h5>
-                <p>Think bold colors, playful prints, and breezy silhouettes. Have fun with it.</p>
+                <p>Think bold colors, playful prints, and breezy silhouettes.</p>
                 <p><strong>For the ladies</strong><br />Flowy dresses, matching sets, and statement accessories.</p>
                 <AttireMoodboard
                   board="resort"
                   src="/wedding/island-sundowner-moodboard.webp"
                   alt="Colorful Resort Chic outfit ideas with bright dresses, a printed shorts set, a palm-print skirt, woven bags and sunglasses"
                 />
-                <p><strong>For the gentlemen</strong><br />Colorful or embroidered shirts, relaxed trousers, and loafers or dress sandals.</p>
+                <p><strong>For the gentlemen</strong><br />Colorful or embroidered shirts, shorts or relaxed trousers, and loafers or dress sandals.</p>
                 <AttireMoodboard
                   board="shirts"
                   src="/wedding/island-sundowner-men.webp"
@@ -461,11 +443,6 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 />
                 <p><strong>A note on footwear</strong><br />We’ll be on grass and sand, so we recommend block heels, wedges, or dressy flats. Bring sandals for dancing.</p>
               </details>
-              <details>
-                <summary>Hair and makeup appointments</summary>
-                <p>For hair and makeup appointments, contact our wedding coordinator, <strong>Events by Amanda Tirol</strong>.</p>
-                <p>Call <a href="tel:+639175396220">+63 917 539 6220</a> or <a href="tel:+639989885962">+63 998 988 5962</a> Monday–Friday, 10 AM–6 PM (Philippine time).</p>
-              </details>
             </article>
           </div>
           <div className="schedule-rsvp" id="rsvp">
@@ -486,7 +463,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               in El Nido, Palawan
             </h3>
             <p><strong>November&nbsp;30 to December&nbsp;3, 2027</strong></p>
-            <p>Not ready to say goodbye? Join us for island hopping, hidden lagoons, and good company.</p>
+            <p>We’d love a few more days with you. Come island hopping with us and explore El Nido’s hidden lagoons.</p>
             <p>We’ll fly directly from Caticlan on November&nbsp;30. Let us know if you’re interested. No commitment needed.</p>
           </section>
         </section>
@@ -500,12 +477,13 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="travel-details">
             <section className="reservation-details" aria-labelledby="arrival-heading">
               <h3 id="arrival-heading">When to arrive</h3>
-              <p>We recommend arriving by <strong>Saturday, November 27</strong>, to settle in before the festivities. Let us know if you’re coming early. We may plan a little something.</p>
-              <p>Arriving on <strong>Sunday, November 28</strong>? Allow time for your airport and boat transfers. Shangri-La check-in starts at <strong>2 PM</strong>, and the Sunset Salu-Salo begins at <strong>4:30 PM</strong>.</p>
+              <p>We’d recommend getting to Boracay by <strong>Saturday, November 27</strong>, so you have time to settle in and enjoy the island, especially after a long flight from the US.</p>
+              <p>If you’re arriving on <strong>Sunday, November 28</strong>, give yourself plenty of time for the airport and boat transfers. Check-in at Shangri-La starts at <strong>2 PM</strong>, and we’ll kick off the weekend with our Sunset Salu-Salo at <strong>4:30 PM</strong>.</p>
+              <p>Let us know if you’ll be on the island by the 27th! We might plan a little get-together.</p>
             </section>
             <article>
               <h3>Where to stay</h3>
-              <p>We’re getting married at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong> and would love for you to spend the weekend with us!</p>
+              <p>We’ll be staying at <strong><a href="https://www.shangri-la.com/boracay/boracayresort/">Shangri-La Boracay</a></strong>, where we’re getting married. We’d love for you to join us there for the weekend!</p>
               <section className="stay-group" aria-labelledby="rooms-heading">
                 <h4 id="rooms-heading">Wedding rates</h4>
                 <p>Our special rates are available from <strong>November 26 to December 2, 2027</strong>, with a <strong>two-night minimum</strong>.</p>
@@ -528,7 +506,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   <p><a href="/wedding/room-rates.png">View the hotel’s full rate sheet and inclusions</a></p>
                 </details>
                 <details className="travel-dropdown">
-                  <summary>How many guests per room?</summary>
+                  <summary>Guests per room</summary>
                   <p>Children are ages 11 and under.</p>
                   <dl>
                     <dt>Deluxe Room, Deluxe Seaview Room, Premier Seaview Room, and Seaview Suite</dt>
@@ -537,7 +515,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                     <dd>2 adults and 2 children, 3 adults and 1 child, or 4 adults only.</dd>
                   </dl>
                   <p>There’s an extra charge for each adult after the first two. Connecting rooms are subject to availability.</p>
-                  <p>Looking for a roommate? Let us know and we’ll help you find one.</p>
+                  <p>Let us know if you’d like help finding a roommate.</p>
                 </details>
                 <details className="travel-dropdown" id="booking-heading">
                   <summary>How to book</summary>
@@ -549,18 +527,19 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   </ul>
                   <p>No upfront payment needed. Shangri-La will email you a secure payment link <strong>120 days before check-in</strong>, when payment is due.</p>
                 </details>
-                <p className="villa-note"><strong>Prefer a villa?</strong> Villas aren’t included in our wedding rates. <a href="https://www.shangri-la.com/boracay/boracayresort/rooms-suites/">Browse your options</a> or <a href="mailto:reservations.slbo@shangri-la.com">contact the resort directly</a>.</p>
+                <p className="villa-note"><strong>Villas</strong> aren’t included in our wedding rates. <a href="https://www.shangri-la.com/boracay/boracayresort/rooms-suites/">Browse your options</a> or <a href="mailto:reservations.slbo@shangri-la.com">contact the resort directly</a>.</p>
               </section>
               <section className="stay-group white-beach-options" aria-labelledby="white-beach-heading">
-                <h4 id="white-beach-heading">Prefer to stay on White Beach?</h4>
-                <p>We love <strong>Station 1</strong> for its quieter stretch of beach and easy access to restaurants and nightlife.</p>
-                <p>Our picks are <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll be hosting the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
+                <h4 id="white-beach-heading">Other places to stay</h4>
+                <p>We love <strong>Station 1</strong> on White Beach for its quieter stretch of sand and easy access to restaurants and nightlife.</p>
+                <p>We recommend <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
+                <p>Let us know if you’re thinking of staying at Discovery Shores. We may be able to arrange a special group rate.</p>
               </section>
             </article>
             <article>
               <h3>Getting to Boracay</h3>
               <p><strong>Manila → Caticlan → Boracay</strong><br />From Manila, you’re just a short flight and a boat ride away from the beach.</p>
-              <p>Flying from the US? <a href="https://flights.philippineairlines.com/en-us/flights-to-boracay-caticlan">Philippine Airlines</a> lets you book both flights on one ticket, with a layover in Manila. Choose <strong>Boracay (Caticlan, MPH)</strong> as your destination.</p>
+              <p>With <a href="https://flights.philippineairlines.com/en-us/flights-to-boracay-caticlan">Philippine Airlines</a>, you can fly from the US to <strong>Boracay (Caticlan, MPH)</strong> on one ticket with a layover in Manila.</p>
               <h4>Step 1. Fly to Manila (MNL)</h4>
               <p>Here are a few routes from the US. Check with your airline for the latest schedules.</p>
               {manilaFlights.map(({ city, origin, nonstop, connections }) => (
@@ -589,9 +568,9 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               </ul>
               <h4>Step 3. Take a boat to Boracay</h4>
               <p>From Caticlan Airport, it’s a <strong>5- to 10-minute drive</strong> to the jetty, followed by a short boat ride to Boracay. Your hotel can help arrange both.</p>
-              <h4>Staying at Shangri-La?</h4>
-              <p>The resort will take you from the airport to its private <strong>Mabuhay Lounge</strong>. From there, you’re just a <strong>10-minute speedboat ride</strong> away (White Lotus style 😎).</p>
-              <h4>Need an airport transfer?</h4>
+              <h4>Transfers to Shangri-La</h4>
+              <p>Shangri-La will pick you up at Caticlan Airport and take you to the <strong>Mabuhay Centre</strong>, its lounge at the port. From there, a <strong>15-minute speedboat ride</strong> takes you straight to the resort’s private jetty (White Lotus style 😎).</p>
+              <h4>Other airport transfer options</h4>
               <p>These companies offer shared and private door-to-door transfers.</p>
               <ul className="travel-list">
                 <li><a href="https://www.facebook.com/layodstransport/">Layod’s Travel &amp; Tours</a></li>
@@ -601,7 +580,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <h4>Getting around Boracay</h4>
               <p>Hop on your hotel’s <strong>complimentary shuttle</strong> or flag down an e-trike. Shangri-La’s shuttle runs to and from D’Mall on White Beach.</p>
               <p>We’d budget <strong>around ₱300 (~{approximateUsd("300")}) each way</strong> for a private e-trike between Shangri-La and White Beach. Trips within Stations 1 to 3 are usually cheaper. Confirm the fare before hopping in.</p>
-              <p><strong>Still have questions? Just message Cam or Jon.</strong></p>
+              <p>Feel free to message either of us with any questions.</p>
             </article>
           </div>
         </section>
@@ -615,7 +594,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="wedding-faqs">
             <details>
               <summary>Can I bring a plus-one?</summary>
-              <p>We can only accommodate guests named on your invitation. If your personal situation changes&nbsp;😉, reach out to Cam or Jon and we’ll figure something out.</p>
+              <p>We can only accommodate guests named on your invitation. If your personal situation changes&nbsp;😉, reach out to Cam or Jon and we’ll see what we can do.</p>
             </details>
             <details>
               <summary>Are children welcome?</summary>
@@ -636,6 +615,11 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>Most major hotels and restaurants accept credit cards, but we highly recommend carrying <strong>cash in Philippine pesos</strong>, especially outside Manila. Small bills come in handy. You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
               <p>Save a little suitcase space for <em>pasalubong</em> (gifts to bring home).</p>
             </details>
+            <details>
+              <summary>How can I book hair and makeup for the wedding?</summary>
+              <p>For rates and appointments, contact our wedding coordinator, <strong>Events by Amanda Tirol</strong>.</p>
+              <p>Call <a href="tel:+639175396220">+63 917 539 6220</a> or <a href="tel:+639989885962">+63 998 988 5962</a> Monday through Friday, 10 AM to 6 PM (Philippine time).</p>
+            </details>
             <details className="manila-guide">
               <summary>Where should I stay and eat in Manila?</summary>
               <h3 id="manila">Where to stay</h3>
@@ -655,23 +639,24 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               </ul>
             </details>
             <details>
-              <summary>What should I do in Boracay?</summary>
+              <summary>What are your recos for Boracay?</summary>
+              <p>Boracay is the ultimate destination for beach bumming:</p>
               <ul className="travel-list">
                 <li>Treat yourself to a massage.</li>
-                <li>Order a <strong>ripe mango shake</strong>. It’s a must!</li>
+                <li>Order a ripe mango shake. MUST.</li>
                 <li>Kick off your flip-flops and stroll along White Beach’s powder-soft sand.</li>
-                <li>Take a dip in Boracay’s famously shallow, calm waters. <BeachVideo activity="swimming" /></li>
+                <li>Take a dip in Boracay’s famously shallow, calm waters. <BeachVideo /></li>
                 <li>Enjoy dinner by the water on White Beach.</li>
                 <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold.</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
-                <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat. <BeachVideo activity="sailing" /></li>
-                <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach.</li>
+                <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat.</li>
+                <li>Go parasailing or try kitesurfing at Bulabog Beach.</li>
               </ul>
-              <p><strong>Staying at Shangri-La?</strong> Don’t miss the breakfast buffet. It’s S-tier! Check out the resort’s <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">daily activities</a> and save a meal for <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, a clifftop seafood restaurant with epic views of Punta Bunga Beach.</p>
+              <p>Also, if you’re staying at <strong>Shang</strong>, don’t miss the breakfast buffet. It’s S-tier! Check out the resort’s <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">daily activities</a> and save a meal for <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, a clifftop seafood restaurant with epic views of Punta Bunga Beach.</p>
             </details>
             <details>
               <summary>Do you have a wedding registry?</summary>
-              <p>We know the time, effort and love it takes to join us in Boracay. Sharing this celebration with you is truly the greatest gift of all. If you still wish to spoil us, you can contribute to our honeymoon fund via <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
+              <p>We know the time, effort and love it takes to join us in Boracay (srsly 😭). Sharing this celebration with you is truly the greatest gift of all. If you still wish to spoil us, you can contribute to our honeymoon fund via <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
             </details>
           </div>
         </section>
