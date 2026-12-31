@@ -816,6 +816,28 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   font: 1.5rem/1.3 'Miniver', Georgia, serif;
 }
 
+.before-boracay {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 0 1.5rem clamp(3rem, 7vw, 5rem);
+  scroll-margin-top: calc(var(--menu-height, 96px) + 2rem);
+  font: 1rem/1.65 'Faculty Glyphic', Georgia, serif;
+  text-wrap: balance;
+}
+.before-boracay h2 {
+  margin-bottom: .75rem;
+  color: var(--burgundy);
+  font: 700 clamp(2rem, 4vw, 2.5rem)/1.2 'Miniver', Georgia, serif;
+}
+.before-boracay a {
+  display: inline-block;
+  margin-top: .5rem;
+  padding-block: .75rem;
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+.before-boracay a:hover { text-decoration-thickness: 2px; }
+
 .embroidery-footer {
   --footer-bottom: max(1.25rem, env(safe-area-inset-bottom));
   position: relative;

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import WeddingRsvp from "@/components/WeddingRsvp";
 import AttireMoodboard from "./AttireMoodboard";
 import IslandStitches, { Burda } from "./IslandStitches";
@@ -678,6 +679,13 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>We know the time, effort and love it takes to join us in Boracay (srsly 😭). Sharing this celebration with you is truly the greatest gift of all. If you still wish to spoil us, you can contribute to our honeymoon fund via <a href="https://venmo.com/u/Cam-Carag" target="_blank" rel="noopener noreferrer">Venmo</a> or Zelle (<strong>+1 857-265-1519</strong>).</p>
             </details>
           </div>
+        </section>
+        <section id="before-boracay" className="before-boracay" aria-labelledby="story-heading">
+          <h2 id="story-heading">Before Boracay</h2>
+          <p>Jon wore basketball shorts on our first date. Our second was the first of many hotpot nights.</p>
+          <Link href="/save-the-date" prefetch={false}>
+            Explore our original Save the Date <span aria-hidden="true">→</span>
+          </Link>
         </section>
       </div>
       <footer id="closing" className="embroidery-footer">
