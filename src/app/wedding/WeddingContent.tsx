@@ -611,8 +611,9 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>Passport holders from most countries, including the US, can visit the Philippines visa-free for up to <strong>30 days</strong>. Check the <a href="https://evisa.gov.ph/page/policy?l1=Non-Immigrant%20Visas&amp;l2=Free%20to%20enter%20the%20Philippines%20without%20Visa">official entry requirements</a> for your passport before traveling.</p>
             </details>
             <details>
-              <summary>Do I need to register for eTravel?</summary>
-              <p>Yes, if you’re arriving from abroad. Complete the free <a href="https://etravel.gov.ph/">Philippine eTravel form</a> within <strong>72 hours before arrival</strong> and save your QR code for your flight.</p>
+              <summary>When should I complete the eTravel form?</summary>
+              <p><strong>Before arrival:</strong> If you’re flying in from abroad, complete the free <a href="https://etravel.gov.ph/">eTravel form</a> within 72 hours before you arrive in the Philippines. Save a screenshot of your QR code for boarding.</p>
+              <p><strong>Before departure:</strong> If you’re a Filipino citizen, complete the form again within 72 hours before you leave the Philippines. Foreign visitors don’t need to submit a departure form.</p>
             </details>
             <details>
               <summary>What should I pack?</summary>
