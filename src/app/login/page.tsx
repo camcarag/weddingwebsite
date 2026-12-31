@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import names from "../../../public/wedding/embroidery/camandjon-script.webp";
-import sun from "../../../public/wedding/embroidery/Sun.webp";
-import heart from "../../../public/wedding/embroidery/Heart.webp";
 import IslandStitches, { Burda } from "../wedding/IslandStitches";
 import "../wedding/embroidery.css";
 import styles from "./login.module.css";
@@ -28,7 +26,6 @@ export default async function LoginPage({
         <IslandStitches />
         <Burda />
         <div className={styles.invitation}>
-          <Image className={styles.sun} src={sun} unoptimized alt="" />
           <h1><Image src={names} alt="Cam & Jon" unoptimized preload /></h1>
           <p className={styles.welcome}>Welcome to our wedding weekend!</p>
           <form action={login} className={styles.form}>
@@ -50,7 +47,6 @@ export default async function LoginPage({
             )}
             <button type="submit">Enter</button>
           </form>
-          <Image className={styles.heart} src={heart} unoptimized alt="" />
         </div>
       </div>
     </main>

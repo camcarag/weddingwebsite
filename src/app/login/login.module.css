@@ -21,11 +21,6 @@
   min-width: 0;
 }
 
-.sun {
-  width: clamp(5.25rem, 14svh, 8.25rem);
-  margin: 0 auto;
-}
-
 .welcome {
   font: clamp(1.125rem, 5.2vw, 1.55rem)/1.35 'Miniver', Georgia, serif;
   text-wrap: balance;
@@ -74,11 +69,6 @@
   text-wrap: balance;
 }
 
-.heart {
-  width: 2.75rem;
-  margin: clamp(1.25rem, 4svh, 2rem) auto 0;
-}
-
 @media (max-width: 767px) {
   .panel :global(.island-stitches .bud) { display: none; }
   .panel :global(.island-stitches .bloom) { top: 12%; }
@@ -86,8 +76,6 @@
 }
 
 @media (max-height: 700px) {
-  .sun { width: 4.75rem; }
   .invitation h1 { max-width: 21rem; margin-inline: auto; }
   .form { margin-top: 1.25rem; }
-  .heart { margin-top: 1rem; }
 }
