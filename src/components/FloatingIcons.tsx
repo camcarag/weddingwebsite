@@ -62,12 +62,16 @@ const sizeClasses = [
   "h-[7.5rem] w-[7.5rem] sm:h-[8.5rem] sm:w-[8.5rem]",
 ];
 
-function HoverVideo({ src }: { src: string }) {
+function HoverVideo({ src, poster }: { src: string; poster: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
+
+    // Cleanup drops the source. Restore it even when React restarts the
+    // effect on the same video element (including in Strict Mode).
+    el.src = src;
 
     // Try with sound first — browsers allow unmuted autoplay once the user
     // has interacted with the page at all (not necessarily this element),
@@ -88,7 +92,8 @@ function HoverVideo({ src }: { src: string }) {
     // get out of sync.
     const controller = new AbortController();
     let armTimer: number | undefined;
-    el.play().catch(() => {
+    el.play().catch((error) => {
+      if (controller.signal.aborted || error.name !== "NotAllowedError") return;
       el.muted = true;
       el.play().catch(() => {});
       const retry = () => {
@@ -122,12 +127,12 @@ function HoverVideo({ src }: { src: string }) {
       el.removeAttribute("src");
       el.load();
     };
-  }, []);
+  }, [src]);
 
   return (
     <video
       ref={videoRef}
-      src={src}
+      poster={poster}
       loop
       playsInline
       className="h-full w-full select-none rounded-full object-cover drop-shadow-md"
@@ -139,7 +144,6 @@ function HoverImageSlideshow({ srcs, alt }: { srcs: string[]; alt: string }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    setIndex(0);
     if (srcs.length < 2) return;
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % srcs.length);
@@ -209,7 +213,7 @@ function IconGlyph({
   }
 
   if (hoverVideo && playVideo) {
-    return <HoverVideo src={`/${hoverVideo}`} />;
+    return <HoverVideo src={`/${hoverVideo}`} poster={`/icons/${file}`} />;
   }
 
   if (hoverImages && hoverImages.length > 0 && playVideo) {
@@ -554,7 +558,8 @@ function IconItem({
                     { transform: `translate(${hoverShift.x}px, ${hoverShift.y}px) scale(${hoverScale})`, scale: "1" }
                   : undefined
               }
-              className={`${sizeClasses[icon.size]} hover:scale-110 focus:scale-110 cursor-pointer rounded-full transition-transform duration-300 ease-out focus:outline-none`}
+              // Keep the button as the tap target when its image becomes a video mid-tap.
+              className={`${sizeClasses[icon.size]} [&>*]:pointer-events-none hover:scale-110 focus:scale-110 cursor-pointer rounded-full transition-transform duration-300 ease-out focus:outline-none`}
             >
               <IconGlyph
                 file={icon.file}
