@@ -40,9 +40,10 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
     return () => document.removeEventListener("keydown", dismiss);
   }, [preview]);
 
-  function open(index: number) {
+  function open(index: number, fromPointer = false) {
     setPreview(null);
     setSelected(index);
+    dialog.current?.toggleAttribute("data-pointer-open", fromPointer);
     dialog.current?.showModal();
   }
 
@@ -78,7 +79,7 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
                 }
               }}
               onBlur={() => setPreview(null)}
-              onClick={() => open(index)}
+              onClick={event => open(index, event.detail > 0)}
               onKeyDown={event => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
@@ -109,6 +110,7 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
         onKeyDown={event => {
+          event.currentTarget.removeAttribute("data-pointer-open");
           if (event.key === "ArrowLeft") step(-1);
           if (event.key === "ArrowRight") step(1);
         }}

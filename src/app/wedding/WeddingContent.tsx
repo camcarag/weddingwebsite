@@ -639,6 +639,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li><ManilaMapLink>Mendokoro Ramenba</ManilaMapLink> is Cam’s favorite ramen spot.</li>
               </ul>
               <h3>Worth the splurge <span>₱₱₱₱</span></h3>
+              <p>Each of these three restaurants earned one Michelin star in the <a href="https://guide.michelin.com/us/en/article/michelin-guide-ceremony/philippines-full-selection-2027">2027 Michelin Guide</a>.</p>
               <ul className="travel-list">
                 <li><ManilaMapLink>Gallery by Chele</ManilaMapLink> in BGC is our top pick. We loved it so much we went back for round two. Go for the tasting menu.</li>
                 <li><ManilaMapLink area="Rockwell Center, Makati">Hapag</ManilaMapLink> in Makati’s Rockwell Center serves a Filipino tasting menu featuring local ingredients.</li>

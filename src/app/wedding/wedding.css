@@ -632,6 +632,8 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .attire-gallery button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+/* Some mobile browsers show the dialog's initial focus ring even after a tap. */
+.attire-gallery[data-pointer-open] .attire-close:focus { outline: none; }
 @media (hover: hover) {
   .attire-gallery button:hover { background: rgb(255 255 255 / 10%); }
 }
