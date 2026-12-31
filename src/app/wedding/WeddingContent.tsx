@@ -451,7 +451,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </article>
           </div>
           <section className="schedule-farewell" aria-labelledby="farewell-heading">
-            <h3 id="farewell-heading"><time dateTime="2027-11-30">Tuesday, November 30</time></h3>
+            <h3 id="farewell-heading" lang="fil">Paalam</h3>
+            <p><strong><time dateTime="2027-11-30">Tuesday, November 30</time></strong></p>
             <p>Nothing formal planned for the morning! We’ll (try our best to) be at Shangri-La’s breakfast buffet to say goodbye to guests heading out.</p>
           </section>
           <div className="schedule-rsvp" id="rsvp">
