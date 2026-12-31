@@ -703,6 +703,7 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   text-wrap: balance;
 }
 .schedule-rsvp > p { margin: .5rem 0 1.25rem; }
+.schedule-farewell,
 .buddymoon-invitation {
   max-width: 36rem;
   margin: 3.5rem auto 0;
@@ -712,11 +713,13 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
   font: 1rem/1.65 'Faculty Glyphic', Georgia, serif;
   text-wrap: balance;
 }
+.schedule-farewell h3,
 .buddymoon-invitation h3 {
   color: var(--burgundy);
   font: 1.5rem/1.3 'Miniver', Georgia, serif;
 }
 .buddymoon-invitation img { width: 11.5rem; margin: 0 auto .25rem; }
+.schedule-farewell p + p,
 .buddymoon-invitation p + p { margin-top: 1rem; }
 .embroidered-wedding .rsvp-cta {
   display: grid;

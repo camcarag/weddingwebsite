@@ -449,6 +449,11 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               </details>
             </article>
           </div>
+          <section className="schedule-farewell" aria-labelledby="farewell-heading">
+            <h3 id="farewell-heading">One last dip</h3>
+            <p><strong><time dateTime="2027-11-30">Tuesday, November 30</time></strong></p>
+            <p>Nothing formal planned for the morning! We’ll be at Shangri-La’s breakfast buffet to say goodbye to guests heading out. If you have time, join us for one last dip in the pool!</p>
+          </section>
           <div className="schedule-rsvp" id="rsvp">
             <Artwork file="Heart" />
             <h3>Will you be joining us?</h3>
