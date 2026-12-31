@@ -312,7 +312,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
 
   useEffect(() => {
     if (!menuOpen) return;
-    function outside(event: PointerEvent) {
+    function focusOutside(event: FocusEvent) {
       if (!header.current?.contains(event.target as Node)) setMenuOpen(false);
     }
     function escape(event: KeyboardEvent) {
@@ -321,10 +321,10 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
         toggle.current?.focus();
       }
     }
-    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", focusOutside);
     document.addEventListener("keydown", escape);
     return () => {
-      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", focusOutside);
       document.removeEventListener("keydown", escape);
     };
   }, [menuOpen]);
@@ -332,8 +332,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
   return (
     <main className="wedding-fabric embroidered-wedding" id="top">
       <a className="wedding-skip" href="#schedule">Skip to the schedule</a>
-      <header ref={header} className="embroidery-header" data-scrolled={scrolled}>
-        <a className="mobile-home" href="#top" onClick={() => setMenuOpen(false)}>
+      <header ref={header} className="embroidery-header" data-scrolled={scrolled} data-open={menuOpen}>
+        <a className="mobile-home" href="#top" onClick={() => navigateTo("top")}>
           <Image unoptimized src={`${assets}camandjon-script.webp`} alt="Cam & Jon – back to top" width={1624} height={541} />
         </a>
         <a
@@ -352,17 +352,17 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
         <button ref={toggle} className="embroidery-menu" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="wedding-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           <span className="menu-rows" aria-hidden="true"><i /><i /><i /></span>
         </button>
-        <nav id="wedding-navigation" aria-label="Wedding navigation" data-open={menuOpen}>
+        <nav id="wedding-navigation" aria-label="Wedding navigation">
           {navigation.map(({ label, id, art, width, height }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => navigateTo(id)}>
-              <span className="mobile-nav-label">{label}</span>
-              <Image className="desktop-nav-art" unoptimized src={`${assets}${art}.webp`}
+              <Image className="nav-art" unoptimized src={`${assets}${art}.webp`}
                 alt={label} width={width} height={height} style={{ width: width / 4 }} />
               <span className="nav-stitches" aria-hidden="true"><i /><i /><i /></span>
             </a>
           ))}
         </nav>
       </header>
+      <div className="menu-backdrop" aria-hidden="true" onClick={() => setMenuOpen(false)} />
 
       <section className="pina-panel embroidered-hero" aria-labelledby="couple-heading">
         <IslandStitches />
@@ -411,8 +411,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 />
               </details>
               <details>
-                <summary>Getting to the Sunset Salu-Salo</summary>
-                <p>We’ll share the shuttle schedule here closer to the wedding.</p>
+                <summary>Getting there</summary>
+                <p>We’re arranging shuttles and will share the schedule here closer to the wedding.</p>
               </details>
             </article>
             <article className="wedding-event">
@@ -442,6 +442,10 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   alt="Men’s Island Formal looks with pastel suits, an olive blazer with cream trousers, and embroidered Barong Tagalog shirts, including a close-up of landscape embroidery"
                 />
                 <p><strong>A note on footwear</strong><br />We’ll be on grass and sand, so we recommend block heels, wedges, or dressy flats. Bring sandals for dancing.</p>
+              </details>
+              <details>
+                <summary>Getting there</summary>
+                <p>We’re arranging shuttles and will share the schedule here closer to the wedding.</p>
               </details>
             </article>
           </div>

@@ -31,10 +31,18 @@
   .embroidery-header[data-scrolled="true"] { transition-delay: 0s; }
   .embroidery-header::before { transition: opacity 220ms ease; }
 }
-.mobile-home, .mobile-rsvp{display:none}
+.mobile-home, .mobile-rsvp, .menu-backdrop{display:none}
 .embroidery-menu{display:grid;place-items:center;width:56px;height:52px;background:transparent;border:0;cursor:pointer;color:var(--burgundy)}
-.embroidery-header nav{position:absolute;right:0;top:58px;min-width:230px;border:1px solid #850e3330;box-shadow:0 10px 30px #65431e15;padding:20px;display:grid;gap:8px;text-align:left}
-.embroidery-header nav a{padding:10px;font-size:17px;text-decoration:none}
+.embroidery-header nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 10px;
+  text-decoration: none;
+}
+/* Account for the embroidered y extending below the baseline. */
+.embroidery-header a[href="#travel"] .nav-art { translate: 0 3px; }
 .mustard-sections {
   /* Clear the 108px scalloped hem before the Schedule anchor. */
   padding-top: 110px;
@@ -163,7 +171,6 @@
   margin-inline: auto;
 }
 
-.embroidery-header .desktop-nav-art { display: none; }
 .nav-stitches {
   display: flex;
   gap: 2px;
@@ -178,6 +185,22 @@
               linear-gradient(-45deg, transparent 39%, var(--burgundy) 40% 60%, transparent 61%);
   opacity: 0;
 }
+.embroidery-header a[aria-current] .nav-stitches i,
+.embroidery-header nav a:is(:active, :focus-visible) .nav-stitches i {
+  opacity: 1;
+  --stitch-step: 35ms;
+}
+@media (hover: hover) {
+  .embroidery-header nav a:hover .nav-stitches i {
+    opacity: 1;
+    --stitch-step: 35ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .embroidery-header nav .nav-stitches i { transition: opacity 90ms ease; }
+  .embroidery-header nav .nav-stitches i:nth-child(2) { transition-delay: var(--stitch-step, 0ms); }
+  .embroidery-header nav .nav-stitches i:nth-child(3) { transition-delay: calc(2 * var(--stitch-step, 0ms)); }
+}
 
 @media (min-width: 768px) {
   .embroidery-header {
@@ -186,38 +209,14 @@
     padding: 20px 24px;
   }
 
-  .embroidery-header nav,
-  .embroidery-header nav[data-open="false"] {
-    position: static;
+  .embroidery-header nav {
     background: transparent;
     display: flex;
     justify-content: center;
     gap: clamp(16px, 4vw, 56px);
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-  }
-
-  .embroidery-header nav a {
-    display: grid;
-    place-items: center;
-    min-height: 44px;
   }
   .embroidery-header nav a[href="#rsvp"] { margin-left: clamp(8px, 2vw, 24px); }
-
-  .embroidery-header .desktop-nav-art {
-    display: block;
-  }
-
-  /* Account for the embroidered y extending below the baseline. */
-  .embroidery-header a[href="#travel"] .desktop-nav-art {
-    translate: 0 3px;
-  }
-
-  .embroidery-menu,
-  .mobile-nav-label {
-    display: none;
-  }
+  .embroidery-menu { display: none; }
 
   .embroidered-hero {
     padding-top: 72px;
@@ -245,7 +244,9 @@
     width: 102px;
     visibility: hidden;
   }
-  .embroidery-header[data-scrolled="true"] .mobile-home { visibility: visible; }
+  .embroidery-header:is([data-scrolled="true"], [data-open="true"]) .mobile-home { visibility: visible; }
+  .embroidery-header[data-open="true"] { border-color: transparent; }
+  .embroidery-header[data-open="true"]::before { opacity: 1; }
   .mobile-rsvp {
     position: relative;
     display: grid;
@@ -257,7 +258,7 @@
   }
   .mobile-rsvp .nav-stitches { bottom: 0; }
   .embroidery-header nav a[href="#rsvp"] { display: none; }
-  .embroidery-header nav .nav-stitches { display: none; }
+  .embroidery-header nav .nav-stitches { bottom: 5px; }
   /* The embroidered menu artwork has three rows separated by clear space. */
   .menu-rows {
     display: grid;
@@ -270,43 +271,71 @@
   }
   .menu-rows i:nth-child(2) { background-position: center; }
   .menu-rows i:last-child { background-position: center bottom; }
+  .embroidery-menu[aria-expanded="true"] .menu-rows i {
+    background: linear-gradient(currentColor 0 0) center / 24px 2px no-repeat;
+  }
   .embroidery-menu[aria-expanded="true"] .menu-rows i:first-child {
-    transform: translateY(100%) rotate(45deg) scale(.85);
+    transform: translateY(100%) rotate(45deg);
   }
   .embroidery-menu[aria-expanded="true"] .menu-rows i:nth-child(2) {
     transform: scaleX(0);
     opacity: 0;
   }
   .embroidery-menu[aria-expanded="true"] .menu-rows i:last-child {
-    transform: translateY(-100%) rotate(-45deg) scale(.85);
+    transform: translateY(-100%) rotate(-45deg);
   }
   .embroidery-section, #rsvp, .reservation-details h3, .embroidered-wedding :focus-visible {
     scroll-margin-top: var(--menu-height);
   }
+  html:has(.embroidery-header[data-open="true"]) { overflow: hidden; }
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #21160f59;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+  }
   .embroidery-header nav {
-    top: 100%;
-    right: var(--menu-gutter);
-    max-height: calc(100dvh - var(--menu-height) - 12px);
+    position: absolute;
+    inset: var(--menu-height) 0 auto;
+    padding: 14px 0 max(24px, env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - var(--menu-height));
     overflow-y: auto;
     overscroll-behavior: contain;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity 120ms ease, transform 120ms ease, visibility 0s 120ms;
   }
-  .embroidery-header nav[data-open="true"] {
+  .embroidery-header[data-open="true"] nav,
+  .embroidery-header[data-open="true"] + .menu-backdrop {
     visibility: visible;
     opacity: 1;
-    transform: none;
-    transition: opacity 180ms ease, transform 180ms ease;
   }
-  .embroidery-header nav a[aria-current] {
-    color: var(--burgundy);
-    text-decoration: underline dashed;
-  }
+  .embroidery-header nav a { min-height: 64px; }
+  .embroidery-header nav .nav-art { scale: 1.43; }
+  .embroidery-header :focus-visible { outline-offset: -4px; }
+}
+
+@media (max-width: 767.98px) and (max-height: 380px) {
+  .embroidery-header nav { padding-block: 6px max(8px, env(safe-area-inset-bottom, 0px)); }
+  .embroidery-header nav a { min-height: 52px; }
+  .embroidery-header nav .nav-art { scale: 1.2; }
+  .embroidery-header nav .nav-stitches { bottom: 2px; }
 }
 
 @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .embroidery-header nav { transform: translateY(-8px); }
+  .embroidery-header nav, .menu-backdrop {
+    /* Let the three stitches appear on a quick tap as the menu fades out. */
+    transition: opacity 240ms ease-in, transform 240ms ease-in, visibility 0s 240ms;
+  }
+  .embroidery-header[data-open="true"] nav,
+  .embroidery-header[data-open="true"] + .menu-backdrop {
+    transform: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
   .menu-rows,
   .menu-rows i {
     transition: transform 280ms cubic-bezier(.2, .9, .25, 1.24), opacity 120ms ease;
@@ -327,11 +356,6 @@
   .embroidery-section,
   #rsvp,
   .reservation-details h3 { scroll-margin-top: 96px; }
-  .embroidery-header nav a { position: relative; }
-  .nav-stitches i { transition: opacity 90ms ease; }
-  .embroidery-header a:is(:hover, :focus-visible, [aria-current]) .nav-stitches i { opacity: 1; }
-  .embroidery-header a:is(:hover, :focus-visible) .nav-stitches i:nth-child(2) { transition-delay: 35ms; }
-  .embroidery-header a:is(:hover, :focus-visible) .nav-stitches i:nth-child(3) { transition-delay: 70ms; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -656,7 +680,7 @@ html:has(.attire-gallery[open]) { overflow: hidden; }
 }
 .schedule-rsvp {
   max-width: 30rem;
-  margin: 4rem auto 0;
+  margin: 2rem auto 0;
   padding-top: 1rem;
   font: 1rem/1.6 'Faculty Glyphic', Georgia, serif;
 }
