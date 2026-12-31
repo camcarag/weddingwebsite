@@ -172,7 +172,7 @@ export default function WeddingRsvp({ online }: { online: boolean }) {
             ))}
             {questions?.askBuddymoon && (
               <label>Buddymoon in El Nido (optional)
-                <small>November 30 to December 3. No commitment needed!</small>
+                <small>November 30 to December 3. No commitment needed.</small>
                 <select name={`buddymoon-${index}`} defaultValue={existing?.answers[index].buddymoon ?? ""}>
                   <option value="">Interested in joining us?</option>
                   <option value="Interested">Yes, I’m interested</option>

@@ -75,14 +75,14 @@ function Artwork({ file, className = "" }: { file: string; className?: string })
 const beachClips = {
   swimming: {
     file: "jon-boracay-2023",
-    link: "Here’s Jon in 2023!",
+    link: "Here’s Jon in 2023.",
     description: "Jon dancing in knee-deep water in Boracay in 2023",
     width: 720,
     height: 1280,
   },
   sailing: {
     file: "paraw-sunset",
-    link: "Here we are with Cam’s parents!",
+    link: "Here we are with Cam’s parents.",
     description: "Cam’s parents, Cam and Jon waving from a paraw at sunset in Boracay",
     width: 1280,
     height: 720,
@@ -410,11 +410,11 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <h4 className="schedule-event-title">Sunset Salu-Salo</h4>
               <p className="schedule-venue">Discovery Shores Boracay</p>
               <p className="schedule-detail"><strong>4:30 PM · Sunset Gathering</strong>Join us on White Beach for one of Boracay’s famous sunsets.</p>
-              <p className="schedule-detail"><strong>After Sunset · Filipino Boodle Fight</strong>Gather around for a traditional Filipino feast, served on banana leaves and enjoyed with your hands!</p>
+              <p className="schedule-detail"><strong>After Sunset · Filipino Boodle Fight</strong>Gather around for a traditional Filipino feast, served on banana leaves and enjoyed with your hands.</p>
               <details id="welcome-attire">
                 <summary>What to wear</summary>
                 <h5>Colorful Resort Chic</h5>
-                <p>Think bold colors, playful prints, and breezy silhouettes. Have fun with it!</p>
+                <p>Think bold colors, playful prints, and breezy silhouettes. Have fun with it.</p>
                 <p><strong>For the ladies</strong><br />Flowy dresses, matching sets, and statement accessories.</p>
                 <AttireMoodboard
                   board="resort"
@@ -459,7 +459,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   src="/wedding/island-formal-men.webp"
                   alt="Men’s Island Formal looks with pastel suits, an olive blazer with cream trousers, and embroidered Barong Tagalog shirts, including a close-up of landscape embroidery"
                 />
-                <p><strong>A note on footwear</strong><br />We’ll be on grass and sand, so we recommend block heels, wedges, or dressy flats. Bring sandals for dancing!</p>
+                <p><strong>A note on footwear</strong><br />We’ll be on grass and sand, so we recommend block heels, wedges, or dressy flats. Bring sandals for dancing.</p>
               </details>
               <details>
                 <summary>Hair and makeup appointments</summary>
@@ -487,7 +487,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </h3>
             <p><strong>November&nbsp;30 to December&nbsp;3, 2027</strong></p>
             <p>Not ready to say goodbye? Join us for island hopping, hidden lagoons, and good company.</p>
-            <p>We’ll fly directly from Caticlan on November&nbsp;30. Let us know if you’re interested. No commitment needed!</p>
+            <p>We’ll fly directly from Caticlan on November&nbsp;30. Let us know if you’re interested. No commitment needed.</p>
           </section>
         </section>
 
@@ -500,7 +500,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="travel-details">
             <section className="reservation-details" aria-labelledby="arrival-heading">
               <h3 id="arrival-heading">When to arrive</h3>
-              <p>We recommend arriving by <strong>Saturday, November 27</strong>, to settle in before the festivities. Let us know if you’re coming early. We may plan a little something!</p>
+              <p>We recommend arriving by <strong>Saturday, November 27</strong>, to settle in before the festivities. Let us know if you’re coming early. We may plan a little something.</p>
               <p>Arriving on <strong>Sunday, November 28</strong>? Allow time for your airport and boat transfers. Shangri-La check-in starts at <strong>2 PM</strong>, and the Sunset Salu-Salo begins at <strong>4:30 PM</strong>.</p>
             </section>
             <article>
@@ -537,7 +537,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                     <dd>2 adults and 2 children, 3 adults and 1 child, or 4 adults only.</dd>
                   </dl>
                   <p>There’s an extra charge for each adult after the first two. Connecting rooms are subject to availability.</p>
-                  <p>Looking for a roommate? Let us know and we’ll help you find one!</p>
+                  <p>Looking for a roommate? Let us know and we’ll help you find one.</p>
                 </details>
                 <details className="travel-dropdown" id="booking-heading">
                   <summary>How to book</summary>
@@ -547,7 +547,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                   <ul className="travel-list">
                     {reservationFields.map(field => <li key={field}>{field}</li>)}
                   </ul>
-                  <p>No upfront payment needed! Shangri-La will email you a secure payment link <strong>120 days before check-in</strong>, when payment is due.</p>
+                  <p>No upfront payment needed. Shangri-La will email you a secure payment link <strong>120 days before check-in</strong>, when payment is due.</p>
                 </details>
                 <p className="villa-note"><strong>Prefer a villa?</strong> Villas aren’t included in our wedding rates. <a href="https://www.shangri-la.com/boracay/boracayresort/rooms-suites/">Browse your options</a> or <a href="mailto:reservations.slbo@shangri-la.com">contact the resort directly</a>.</p>
               </section>
@@ -559,7 +559,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </article>
             <article>
               <h3>Getting to Boracay</h3>
-              <p><strong>Manila → Caticlan → Boracay</strong><br />Getting to paradise takes a little extra effort, but trust us, it’s worth it!</p>
+              <p><strong>Manila → Caticlan → Boracay</strong><br />From Manila, you’re just a short flight and a boat ride away from the beach.</p>
               <p>Flying from the US? <a href="https://flights.philippineairlines.com/en-us/flights-to-boracay-caticlan">Philippine Airlines</a> lets you book both flights on one ticket, with a layover in Manila. Choose <strong>Boracay (Caticlan, MPH)</strong> as your destination.</p>
               <h4>Step 1. Fly to Manila (MNL)</h4>
               <p>Here are a few routes from the US. Check with your airline for the latest schedules.</p>
@@ -581,7 +581,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 </details>
               ))}
               <h4>Step 2. Fly to Caticlan (MPH)</h4>
-              <p>From Manila, it’s a <strong>45-minute flight</strong> to Caticlan, the closest airport to Boracay. Connect the same day or spend a night or two exploring Manila. Check out <a href="#manila">our recommendations in the FAQ</a>!</p>
+              <p>Caticlan, the closest airport to Boracay, is a <strong>45-minute flight</strong> from Manila. Connect the same day or spend a night or two exploring Manila. Find <a href="#manila">our recommendations in the FAQ</a>.</p>
               <ul className="travel-list">
                 <li><a href="https://www.philippineairlines.com/">Philippine Airlines</a></li>
                 <li><a href="https://www.cebupacificair.com/">Cebu Pacific Air</a></li>
@@ -590,7 +590,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <h4>Step 3. Take a boat to Boracay</h4>
               <p>From Caticlan Airport, it’s a <strong>5- to 10-minute drive</strong> to the jetty, followed by a short boat ride to Boracay. Your hotel can help arrange both.</p>
               <h4>Staying at Shangri-La?</h4>
-              <p>The resort will take you from the airport to its private <strong>Mabuhay Lounge</strong>. From there, you’re just a <strong>10-minute speedboat ride</strong> away (White Lotus style 😎)!</p>
+              <p>The resort will take you from the airport to its private <strong>Mabuhay Lounge</strong>. From there, you’re just a <strong>10-minute speedboat ride</strong> away (White Lotus style 😎).</p>
               <h4>Need an airport transfer?</h4>
               <p>These companies offer shared and private door-to-door transfers.</p>
               <ul className="travel-list">
@@ -599,9 +599,9 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li><a href="https://www.myboracayguide.com/">MyBoracayGuide</a></li>
               </ul>
               <h4>Getting around Boracay</h4>
-              <p>Hop on your hotel’s <strong>complimentary shuttle</strong> or flag down an e-trike! Shangri-La’s shuttle runs to and from D’Mall on White Beach.</p>
-              <p>We’d budget <strong>around ₱300 (~{approximateUsd("300")}) each way</strong> for a private e-trike between Shangri-La and White Beach. Trips within Stations 1 to 3 are usually cheaper. Confirm the fare before hopping in!</p>
-              <p><strong>Still have questions? Just message Cam or Jon!</strong></p>
+              <p>Hop on your hotel’s <strong>complimentary shuttle</strong> or flag down an e-trike. Shangri-La’s shuttle runs to and from D’Mall on White Beach.</p>
+              <p>We’d budget <strong>around ₱300 (~{approximateUsd("300")}) each way</strong> for a private e-trike between Shangri-La and White Beach. Trips within Stations 1 to 3 are usually cheaper. Confirm the fare before hopping in.</p>
+              <p><strong>Still have questions? Just message Cam or Jon.</strong></p>
             </article>
           </div>
         </section>
@@ -628,28 +628,28 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
             </details>
             <details>
               <summary>Do I need to register for eTravel?</summary>
-              <p>Yes, if you’re arriving from abroad! Complete the free <a href="https://etravel.gov.ph/">Philippine eTravel form</a> within <strong>72 hours before arrival</strong> and save your QR code for your flight.</p>
+              <p>Yes, if you’re arriving from abroad. Complete the free <a href="https://etravel.gov.ph/">Philippine eTravel form</a> within <strong>72 hours before arrival</strong> and save your QR code for your flight.</p>
             </details>
             <details>
               <summary>What should I pack?</summary>
               <p>Swimwear, light layers, sunscreen, sunglasses, insect repellent, and shoes suitable for grass and sand.</p>
-              <p>Most major hotels and restaurants accept credit cards, but we highly recommend carrying <strong>cash in Philippine pesos</strong>, especially outside Manila. Small bills come in handy! You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
-              <p>Save a little suitcase space for <em>pasalubong</em> (gifts to bring home)!</p>
+              <p>Most major hotels and restaurants accept credit cards, but we highly recommend carrying <strong>cash in Philippine pesos</strong>, especially outside Manila. Small bills come in handy. You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
+              <p>Save a little suitcase space for <em>pasalubong</em> (gifts to bring home).</p>
             </details>
             <details className="manila-guide">
               <summary>Where should I stay and eat in Manila?</summary>
               <h3 id="manila">Where to stay</h3>
               <p>We’d stay in <strong>Bonifacio Global City (BGC)</strong>. It’s easy to explore on foot and reminds us a little of Singapore.</p>
-              <p>Our pick is <ManilaMapLink>Shangri-La The Fort</ManilaMapLink>. It’s right in the middle of the action, with comfy rooms and a great breakfast spread. The hotel’s incredible gym, <a href="https://www.shangri-la.com/manila/shangrilaatthefort/health-leisure/health-club/">Kerry Sports Manila</a>, is Jon’s favorite place in the city (LOL)! <ManilaMapLink>Grand Hyatt Manila</ManilaMapLink> is another great option.</p>
+              <p>Our pick is <ManilaMapLink>Shangri-La The Fort</ManilaMapLink>. It’s right in the middle of the action, with comfy rooms and a great breakfast spread. The hotel’s incredible gym, <a href="https://www.shangri-la.com/manila/shangrilaatthefort/health-leisure/health-club/">Kerry Sports Manila</a>, is Jon’s favorite place in the city (LOL). <ManilaMapLink>Grand Hyatt Manila</ManilaMapLink> is another great option.</p>
               <h3>Casual eats <span>₱₱</span></h3>
               <ul className="travel-list">
-                <li><ManilaMapLink>Manam</ManilaMapLink> is a must for Filipino comfort food! Order the crispy sisig and watermelon sinigang. If you’re there for breakfast, try the pork tocino.</li>
-                <li><ManilaMapLink>Wildflour</ManilaMapLink> is great for brunch. Grab a pastry for the road!</li>
+                <li><ManilaMapLink>Manam</ManilaMapLink> is a must for Filipino comfort food. Order the crispy sisig and watermelon sinigang. If you’re there for breakfast, try the pork tocino.</li>
+                <li><ManilaMapLink>Wildflour</ManilaMapLink> is great for brunch. Grab a pastry for the road.</li>
                 <li><ManilaMapLink>Mendokoro Ramenba</ManilaMapLink> is Cam’s favorite ramen spot.</li>
               </ul>
               <h3>Worth the splurge <span>₱₱₱₱</span></h3>
               <ul className="travel-list">
-                <li><ManilaMapLink>Gallery by Chele</ManilaMapLink> in BGC is our top pick. We loved it so much we went back for round two! Go for the tasting menu.</li>
+                <li><ManilaMapLink>Gallery by Chele</ManilaMapLink> in BGC is our top pick. We loved it so much we went back for round two. Go for the tasting menu.</li>
                 <li><ManilaMapLink area="Rockwell Center, Makati">Hapag</ManilaMapLink> in Makati’s Rockwell Center serves a Filipino tasting menu featuring local ingredients.</li>
                 <li><ManilaMapLink area="Karrivin Plaza, Makati">Toyo Eatery</ManilaMapLink> in Makati is another favorite. It ranked No. 42 on the 2025 list of <a href="https://www.the50.com/stories/News/asias-50-best-restaurants-2025-1-50-the-list-revealed.html">Asia’s 50 Best Restaurants</a>.</li>
               </ul>
@@ -662,12 +662,12 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <li>Kick off your flip-flops and stroll along White Beach’s powder-soft sand.</li>
                 <li>Take a dip in Boracay’s famously shallow, calm waters. <BeachVideo activity="swimming" /></li>
                 <li>Enjoy dinner by the water on White Beach.</li>
-                <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold!</li>
+                <li>Try a local beer like San Miguel Pale Pilsen or Red Horse, best served ice-cold.</li>
                 <li>Explore D’Mall for local finds and souvenirs.</li>
                 <li>Catch the sunset aboard a <em>paraw</em>, a traditional Filipino sailboat. <BeachVideo activity="sailing" /></li>
-                <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach!</li>
+                <li>Feeling adventurous? Go parasailing or try kitesurfing at Bulabog Beach.</li>
               </ul>
-              <p><strong>Staying at Shangri-La?</strong> The breakfast buffet is S-tier. Trust us, it’s worth waking up for! Check out the resort’s <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">daily activities</a> and save a meal for <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, a clifftop seafood restaurant with epic views of Punta Bunga Beach.</p>
+              <p><strong>Staying at Shangri-La?</strong> Don’t miss the breakfast buffet. It’s S-tier! Check out the resort’s <a href="https://www.shangri-la.com/boracay/boracayresort/sports-recreation/">daily activities</a> and save a meal for <a href="https://www.shangri-la.com/boracay/boracayresort/dining/restaurants/sirena/">Sirena</a>, a clifftop seafood restaurant with epic views of Punta Bunga Beach.</p>
             </details>
             <details>
               <summary>Do you have a wedding registry?</summary>
