@@ -267,30 +267,32 @@
   .mobile-rsvp .nav-stitches { bottom: 0; }
   .embroidery-header nav a[href="#rsvp"] { display: none; }
   .embroidery-header nav .nav-stitches { bottom: 5px; }
-  /* The embroidered menu artwork has three rows separated by clear space. */
+  /* Repeat the five-stitch artwork once more at its original aspect ratio. */
   .menu-rows {
+    --stitch: 6px;
+    --row-gap: 3px;
     display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    width: 36px;
-    height: 24px;
+    grid-template-rows: repeat(3, var(--stitch));
+    row-gap: var(--row-gap);
+    width: calc(6 * var(--stitch));
   }
   .menu-rows i {
-    background: url("/wedding/embroidery/menu-toggle.webp") center top / 100% 300% no-repeat;
+    background: url("/wedding/embroidery/menu-toggle.webp") left top / calc(5 * var(--stitch)) auto repeat-x;
   }
-  .menu-rows i:nth-child(2) { background-position: center; }
-  .menu-rows i:last-child { background-position: center bottom; }
+  .menu-rows i:nth-child(2) { background-position: left center; }
+  .menu-rows i:last-child { background-position: left bottom; }
   .embroidery-menu[aria-expanded="true"] .menu-rows i {
     background: linear-gradient(currentColor 0 0) center / 24px 2px no-repeat;
   }
   .embroidery-menu[aria-expanded="true"] .menu-rows i:first-child {
-    transform: translateY(100%) rotate(45deg);
+    transform: translateY(calc(100% + var(--row-gap))) rotate(45deg);
   }
   .embroidery-menu[aria-expanded="true"] .menu-rows i:nth-child(2) {
     transform: scaleX(0);
     opacity: 0;
   }
   .embroidery-menu[aria-expanded="true"] .menu-rows i:last-child {
-    transform: translateY(-100%) rotate(-45deg);
+    transform: translateY(calc(-100% - var(--row-gap))) rotate(-45deg);
   }
   .embroidery-section, #rsvp, .reservation-details h3, .embroidered-wedding :focus-visible {
     scroll-margin-top: var(--menu-height);

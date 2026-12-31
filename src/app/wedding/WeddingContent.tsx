@@ -535,10 +535,9 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               </section>
               <section className="stay-group white-beach-options" aria-labelledby="white-beach-heading">
                 <h4 id="white-beach-heading">Other places to stay</h4>
-                <p>We love <strong>Station 1</strong> on White Beach for its quieter stretch of sand and easy access to restaurants and nightlife.</p>
-                <p>We recommend <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll host the Sunset Salu-Salo, and <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong>.</p>
-                <p>Let us know if you’re thinking of staying at Discovery Shores. We may be able to arrange a special group rate.</p>
-                <p>For something closer to the action, try <strong><a href="https://www.henann.com/henanncrystalsands/">Henann Crystal Sands</a></strong> in Station 1, just steps from D’Mall and a short walk from Station 2.</p>
+                <p>We love <strong>Station 1</strong> for its quieter stretch of White Beach, just a short stroll from the island’s restaurants and nightlife.</p>
+                <p>We recommend <strong><a href="https://www.thelindhotels.com/boracay/">The Lind</a></strong> and <strong><a href="https://www.discoveryboracay.com/">Discovery Shores</a></strong>, where we’ll be hosting our Sunset Salu-Salo. If you’re thinking of staying at Discovery, let us know! We may be able to arrange a special group rate.</p>
+                <p>For those who prefer to be closer to the action, <strong><a href="https://www.henann.com/henanncrystalsands/">Henann Crystal Sands</a></strong> is just steps from D’Mall and a short walk from Station 2.</p>
               </section>
             </article>
             <article>
