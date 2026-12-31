@@ -115,7 +115,15 @@
 .faq-heading{width:172px;margin-bottom:28px}
 .wedding-faqs{max-width:650px;margin:auto;text-align:left;border-top:1px solid #65431e40}
 .wedding-faqs details{border-bottom:1px solid #65431e40}
-.wedding-faqs summary{font-size:17px;line-height:1.6;cursor:pointer;list-style:none;padding:21px 30px 21px 0;position:relative}
+.wedding-faqs summary {
+  position: relative;
+  padding: 21px 30px 21px 0;
+  font: 700 1.125rem/1.5 'Faculty Glyphic', Georgia, serif;
+  color: #472b17;
+  text-wrap: balance;
+  cursor: pointer;
+  list-style: none;
+}
 .wedding-faqs summary::-webkit-details-marker{display:none}
 .wedding-faqs summary::before,
 .wedding-faqs summary::after {
@@ -163,7 +171,7 @@
   .section-intro { font-size: 16px; }
   .faq-heading { width: 150px; }
   .faq-section { padding-top: 24px; }
-  .wedding-faqs summary { font-size: 16px; }
+  .wedding-faqs summary { font-size: 1.0625rem; }
 }
 
 .wedding-event h3 img {
