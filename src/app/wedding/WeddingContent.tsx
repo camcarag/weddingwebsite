@@ -642,6 +642,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p>Our pick is <ManilaMapLink>Shangri-La The Fort</ManilaMapLink>. It’s right in the middle of the action, with comfy rooms and a great breakfast spread. The hotel’s incredible gym, <a href="https://www.shangri-la.com/manila/shangrilaatthefort/health-leisure/health-club/">Kerry Sports Manila</a>, is Jon’s favorite place in the city (LOL). <ManilaMapLink>Grand Hyatt Manila</ManilaMapLink> is another great option.</p>
               <h3>Getting around Manila</h3>
               <p>Before you arrive, <a href="https://www.grab.com/ph/download/">download Grab</a>, Southeast Asia’s version of Uber. We’d skip the taxis and book rides through the app.</p>
+              <p>Manila traffic is insane, especially during weekday rush hour. Plan accordingly, especially if you’re catching a flight!</p>
               <h3>Casual eats <span>₱₱</span></h3>
               <ul className="travel-list">
                 <li><ManilaMapLink>Manam</ManilaMapLink> is a must for Filipino comfort food. Order the crispy sisig and watermelon sinigang. If you’re there for breakfast, try the pork tocino.</li>
