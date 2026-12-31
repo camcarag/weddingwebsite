@@ -452,7 +452,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
           <div className="schedule-rsvp" id="rsvp">
             <Artwork file="Heart" />
             <h3>Will you be joining us?</h3>
-            <p>Kindly RSVP by <time dateTime="2027-05-15">May 15, 2027</time>.</p>
+            <p>Kindly RSVP by <time dateTime="2027-05-01">Saturday, May 1, 2027</time>.</p>
             <details ref={rsvp} id="rsvp-details">
               <summary>
                 <span className="rsvp-cta">RSVP</span>
