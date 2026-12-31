@@ -615,6 +615,10 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               <p><strong>Before departure:</strong> If you’re a Filipino citizen, complete the form again within 72 hours before you leave the Philippines. Foreign visitors don’t need to submit a departure form.</p>
             </details>
             <details>
+              <summary>Can I split my stay between Shangri-La and another resort?</summary>
+              <p>Yes! You can spend a few days at another resort before or after the wedding and still use Shangri-La’s airport and speedboat transfers. Just <a href="mailto:reservations.slbo@shangri-la.com">email Shangri-La’s reservations team</a> ahead of time with your travel dates and where you’ll be staying.</p>
+            </details>
+            <details>
               <summary>What should I pack?</summary>
               <p>Swimwear, light layers, sunscreen, sunglasses, insect repellent, and shoes suitable for grass and sand.</p>
               <p>Most major hotels and restaurants accept credit cards, but we highly recommend carrying <strong>cash in Philippine pesos</strong>, especially outside Manila. Small bills come in handy. You can also pay with <a href="https://help.gcash.com/hc/en-us/articles/53417886058521-How-to-create-a-GTourist-account-on-GCash">GCash</a> where accepted.</p>
