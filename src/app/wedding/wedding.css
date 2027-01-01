@@ -56,6 +56,38 @@
 .wedding-welcome p + p { margin-top: .875rem; }
 .couple-photo{position:relative;width:76%;max-width:450px;margin:0 auto}
 .couple-portrait{width:100%}
+.boracay-postcard {
+  position: absolute;
+  inset: 3% 2%;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  border-radius: 3% 2% 3.5% 2%;
+  color: var(--burgundy);
+  background: linear-gradient(#fff9e5c9, #fff4d7ac), var(--cream) url("../../../public/wedding/hero/pina-weave.webp") center / cover;
+  box-shadow: inset 0 0 14px #9b69334d, 0 1px 3px #66451d33;
+}
+.boracay-postcard::before {
+  content: "";
+  position: absolute;
+  inset: 4% 3%;
+  border: 1px dashed #850e3280;
+  border-radius: 2%;
+}
+.postcard-stamp {
+  position: absolute;
+  width: 41%;
+  left: 4.5%;
+  top: 6%;
+  filter: drop-shadow(0 1px 1px #66451d50);
+}
+.postcard-message {
+  width: 88%;
+  margin-top: 9%;
+  transform: rotate(-6deg);
+  font: 7.5cqw/1.35 'Miniver', cursive;
+}
+.postcard-message svg { width: 52%; margin: .5cqw auto 0; }
 .stitch-art{pointer-events:none;user-select:none}
 .hero-sun, .hero-heart { position: absolute; }
 .hero-sun{width:55%;right:-24%;top:-19%}
@@ -378,14 +410,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html:has(.embroidered-wedding) { scroll-behavior: smooth; }
-  .couple-portrait { animation: portrait-in 850ms ease-out backwards; }
+  .couple-photo .flip-card { animation: portrait-in 850ms ease-out backwards; }
   .embroidered-hero h1 { animation: stitch-names 1s 800ms steps(64, end) backwards; }
   .wedding-date { animation: soft-rise 550ms 1.5s ease-out backwards; }
-  .wedding-welcome { --intro-delay: 1.9s; }
-  .wedding-welcome[data-reveal="visible"] { --intro-delay: 0s; }
-  .wedding-welcome p { animation: soft-rise 700ms var(--intro-delay) ease-out backwards; }
-  .wedding-welcome p + p { animation-delay: calc(var(--intro-delay) + 160ms); }
-  .wedding-welcome[data-reveal="waiting"] p { animation: none; opacity: 0; }
 }
 
 @keyframes portrait-in {

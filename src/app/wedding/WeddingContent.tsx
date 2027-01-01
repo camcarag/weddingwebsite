@@ -2,12 +2,47 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import FlipCard from "@/components/FlipCard";
+import ScrollReveal from "@/components/ScrollReveal";
+import { ScrollTrigger } from "@/lib/gsap";
 import WeddingRsvp from "@/components/WeddingRsvp";
 import AttireMoodboard from "./AttireMoodboard";
 import IslandStitches, { Burda } from "./IslandStitches";
 import { useEffect, useId, useRef, useState } from "react";
 
 const assets = "/wedding/embroidery/";
+
+function CouplePhoto() {
+  return (
+    <div className="couple-photo">
+      <FlipCard
+        ariaLabel="Flip Cam and Jon’s beach photo"
+        front={
+          <Image unoptimized className="couple-portrait" src={`${assets}blackandwhitecamandjon.webp`}
+            alt="Cam and Jon smiling together on the beach in Boracay" width={1448} height={1086} sizes="(max-width: 600px) 70vw, 450px" preload />
+        }
+        frontOverlay={
+          <>
+            <Artwork file="Sun" className="hero-sun" />
+            <Artwork file="Heart" className="hero-heart" />
+          </>
+        }
+        back={
+          <span className="boracay-postcard">
+            <Image unoptimized className="postcard-stamp" src="/wedding/boracay-postage.svg" alt="" width={370} height={210} />
+            <span className="postcard-message">
+              Wish you were here!
+              <svg aria-hidden="true" viewBox="0 0 200 24">
+                <path fill="currentColor" d="M1 18Q59 1 171 10Q117 11 78 20Q124 12 199 16Q163 10 118 13Q144 10 188 10Q93 -4 1 16Z" />
+              </svg>
+            </span>
+          </span>
+        }
+      />
+    </div>
+  );
+}
+
 const navigation = [
   { label: "Home", id: "top", art: "menuhome", width: 221, height: 74 },
   { label: "Schedule", id: "schedule", art: "menuschedule", width: 336, height: 72 },
@@ -253,7 +288,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
   const [active, setActive] = useState("top");
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
-  const welcome = useRef<HTMLDivElement>(null);
+  const wedding = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const rsvp = useRef<HTMLDetailsElement>(null);
   const pending = useRef<string | null>(null);
@@ -266,22 +301,16 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
   }
 
   useEffect(() => {
-    const intro = welcome.current;
-    // When the intro is already on screen, it follows the hero's entrance.
-    if (!intro || intro.getBoundingClientRect().top < window.innerHeight) return;
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    intro.dataset.reveal = "waiting";
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      intro.dataset.reveal = "visible";
-      observer.disconnect();
+    // Expanding the RSVP, attire, or FAQ moves the text below it.
+    if (!wedding.current) return;
+    // Refresh each reveal without resetting an in-progress anchor scroll.
+    const observer = new ResizeObserver(() => {
+      for (const trigger of ScrollTrigger.getAll()) {
+        if (trigger.trigger?.matches(".scroll-reveal")) trigger.refresh();
+      }
     });
-    observer.observe(intro);
-    return () => {
-      observer.disconnect();
-      delete intro.dataset.reveal;
-    };
+    observer.observe(wedding.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -351,7 +380,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
   }, [menuOpen]);
 
   return (
-    <main className="wedding-fabric embroidered-wedding" id="top">
+    <main ref={wedding} className="wedding-fabric embroidered-wedding" id="top">
       <a className="wedding-skip" href="#schedule">Skip to the schedule</a>
       <header ref={header} className="embroidery-header" data-scrolled={scrolled} data-open={menuOpen}>
         <a className="mobile-home" href="#top" onClick={() => navigateTo("top")}>
@@ -388,19 +417,15 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
       <section className="pina-panel embroidered-hero" aria-labelledby="couple-heading">
         <IslandStitches />
         <Burda />
-        <div className="couple-photo">
-          <Image unoptimized className="couple-portrait" src={`${assets}blackandwhitecamandjon.webp`} alt="Cam and Jon smiling together on the beach in Boracay" width={1448} height={1086} sizes="(max-width: 600px) 70vw, 450px" preload />
-          <Artwork file="Sun" className="hero-sun" />
-          <Artwork file="Heart" className="hero-heart" />
-        </div>
+        <CouplePhoto />
         <h1 id="couple-heading"><Image unoptimized src={`${assets}camandjon-script.webp`} alt="Cam & Jon" width={1624} height={541} preload /></h1>
         <p className="wedding-date">November 28 – 29, 2027<br />Boracay Island, Philippines</p>
       </section>
 
       <div className="mustard-linen mustard-sections">
-        <div className="wedding-welcome" ref={welcome}>
-          <p>We can’t wait to share one of our favorite places with our favorite people.</p>
-          <p>We know it’s a long journey to Boracay for many of you, but we hope you’ll join us for a little island escape in good company.</p>
+        <div className="wedding-welcome">
+          <ScrollReveal>We can’t wait to share one of our favorite places with our favorite people.</ScrollReveal>
+          <ScrollReveal>We know it’s a long journey to Boracay for many of you, but we hope you’ll join us for a little island escape in good company.</ScrollReveal>
         </div>
         <section className="embroidery-section schedule-section" id="schedule" aria-labelledby="schedule-heading">
           <h2 id="schedule-heading" className="stitched-heading">
@@ -495,8 +520,8 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
               in El Nido, Palawan
             </h3>
             <p><strong>November&nbsp;30 to December&nbsp;3, 2027</strong></p>
-            <p>We’d love a few more days with you. Come island hopping with us and explore El Nido’s hidden lagoons.</p>
-            <p>We’ll fly directly from Caticlan on November&nbsp;30. Let us know if you’re interested. No commitment needed.</p>
+            <ScrollReveal>We’d love a few more days with you. Come island hopping with us and explore El Nido’s hidden lagoons.</ScrollReveal>
+            <ScrollReveal>We’ll fly directly from Caticlan on November&nbsp;30. Let us know if you’re interested. No commitment needed.</ScrollReveal>
           </section>
         </section>
 
@@ -704,7 +729,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
         </section>
         <section id="before-boracay" className="before-boracay" aria-labelledby="story-heading">
           <h2 id="story-heading">Before Boracay</h2>
-          <p>Jon wore basketball shorts on our first date. Our second was the first of many hotpot nights.</p>
+          <ScrollReveal>Jon wore basketball shorts on our first date. Our second was the first of many hotpot nights.</ScrollReveal>
           <Link href="/save-the-date" prefetch={false}>
             Explore our original Save the Date <span aria-hidden="true">→</span>
           </Link>

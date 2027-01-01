@@ -1,0 +1,53 @@
+.flip-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y pinch-zoom;
+}
+
+.flip-card:active { cursor: grabbing; }
+
+.flip-card__shadow {
+  position: absolute;
+  inset: 8% 5% 2%;
+  background: rgb(60 30 12 / 24%);
+  filter: blur(12px);
+}
+
+.flip-card__rotor,
+.flip-card__overlay,
+.flip-card__face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flip-card__rotor { transform-style: preserve-3d; }
+
+.flip-card__face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card__back { transform: rotateY(180deg); }
+
+.flip-card__glare {
+  position: absolute;
+  inset: 4%;
+  border-radius: 4%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card { cursor: pointer; }
+  .flip-card__rotor, .flip-card__face { transform: none !important; }
+  .flip-card__face[aria-hidden="true"], .flip-card__glare { display: none; }
+}

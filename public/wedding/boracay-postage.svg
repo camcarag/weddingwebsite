@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 370 210">
+  <defs>
+    <mask id="paper">
+      <rect width="216" height="168" fill="white" stroke="black" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="0 12"/>
+    </mask>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#edbc37"/>
+      <stop offset=".62" stop-color="#ffe681"/>
+      <stop offset="1" stop-color="#f5c13a"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".15" y2="1">
+      <stop stop-color="#154a91"/>
+      <stop offset=".5" stop-color="#2773b5"/>
+      <stop offset="1" stop-color="#85b9df"/>
+    </linearGradient>
+    <pattern id="engraving" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H3" stroke="#173760" stroke-width="1" opacity=".52"/>
+    </pattern>
+    <pattern id="ripples" width="53" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 1h20m5 1h10m4-1h14M4 6h5m4 1h29m4-1h4" stroke="#f9ebc7" stroke-width="1.2" opacity=".72"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".52"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" seed="6" result="wear"/>
+      <feDisplacementMap in="SourceGraphic" in2="wear" scale="2.7" xChannelSelector="R" yChannelSelector="G" result="print"/>
+      <feComposite in="print" in2="wear" operator="out"/>
+    </filter>
+    <path id="frond" d="M0 0Q27-17 48 8L39 3l2 5-7-7 2 6-7-8 2 6-7-7 1 6-6-6 1 5-6-5 1 4-6-3z"/>
+    <g id="palm" fill="#122f61">
+      <path d="M-48 113Q-12 74-2-2L1 0Q-7 80-33 116Z"/>
+      <path d="M-39 110Q-10 68 0 1" stroke="#d7bf69" stroke-width="2" stroke-dasharray="1 5" fill="none"/>
+      <use xlink:href="#frond" transform="rotate(-27) scale(.86)"/>
+      <use xlink:href="#frond" transform="rotate(5) scale(1.1)"/>
+      <use xlink:href="#frond" transform="rotate(31)"/>
+      <use xlink:href="#frond" transform="rotate(65) scale(.82)"/>
+      <use xlink:href="#frond" transform="rotate(106) scale(.63)"/>
+      <use xlink:href="#frond" transform="scale(-1 1) rotate(19)"/>
+      <use xlink:href="#frond" transform="scale(-1 1) rotate(-11) scale(.9)"/>
+      <use xlink:href="#frond" transform="scale(-1 1) rotate(-43) scale(.7)"/>
+    </g>
+    <clipPath id="scene"><rect x="16" y="16" width="184" height="116"/></clipPath>
+    <path id="topArc" d="M-45 0a45 45 0 0 1 90 0"/>
+    <path id="bottomArc" d="M-56 0a56 56 0 0 0 112 0"/>
+    <path id="cancel" d="M-62 0c-25-13-44 14-71 0s-37 11-67 1"/>
+  </defs>
+
+  <!-- A perforated souvenir issue, with the wedding day as its face value. -->
+  <g transform="translate(18 27) rotate(-7 108 84)" font-family="Georgia, serif">
+    <g mask="url(#paper)">
+      <rect width="216" height="168" fill="#fff9df"/>
+      <rect x="11" y="11" width="194" height="146" fill="#a71934"/>
+      <rect x="14" y="14" width="188" height="140" fill="none" stroke="#fce8b5" stroke-width="1.5"/>
+      <g clip-path="url(#scene)">
+        <rect width="216" height="88" fill="url(#sky)"/>
+        <circle cx="106" cy="69" r="21" fill="#df243a"/>
+        <path d="M67 61h62L92 63zm22 11h52l-24-2zM28 48h108L81 46z" fill="#fff5ca" opacity=".8"/>
+        <path d="M97 84l24-4 9-4 7 1 18-6 4 2 11-5 14 3 16-7v23z" fill="#446ba1"/>
+        <rect y="83" width="216" height="50" fill="url(#sea)"/>
+        <path d="M98 83h18l-7 3 12 2-18 2 13 3-13 2 7 3-20 2 10-6-8-3 14-3z" fill="#ffdb58"/>
+        <rect y="83" width="216" height="50" fill="url(#ripples)"/>
+        <path d="M0 91Q61 86 94 100Q42 106 191 132H0" fill="#fff7db"/>
+        <path d="M0 92Q51 89 83 99Q35 110 158 133H0" fill="#ffe48b"/>
+        <path d="M0 84L45 83 41 87 70 91 53 93 84 100 46 96 68 102 0 104Z" fill="#24559b"/>
+        <use xlink:href="#palm" transform="translate(29 58) scale(.55)"/>
+        <use xlink:href="#palm" transform="translate(53 36) scale(.94)"/>
+        <path d="M14 126l30-9-5 5 33-4-20 7 26 7H11M16 117l61-6-29 5-32 9z" fill="#1c407d"/>
+        <!-- Outrigger under sail. -->
+        <path d="M148 53v55m-28-3 57 5m-44 0 43-5" fill="none" stroke="#2b3239" stroke-width="1.6"/>
+        <path d="M146 56l-24 44 24-1z" fill="#bc1731"/>
+        <path d="M145 66l-13 30 5-1zM151 68l18 33-18-3z" fill="#fff4ce"/>
+        <path d="M150 59l9 10-9-3z" fill="#bc1731"/>
+        <path d="M117 102q25 5 61 0l-14 7h-35z" fill="#232f3b"/>
+        <path d="M121 114h42m-29 4h36" stroke="#fcf4d3" stroke-width="2"/>
+        <rect width="216" height="132" fill="url(#engraving)"/>
+      </g>
+      <g fill="#fef2ce" font-weight="bold" text-anchor="middle">
+        <text x="108" y="150" font-size="18" letter-spacing="4">PILIPINAS</text>
+        <text x="174" y="49" font-size="36" stroke="#122f61" stroke-width="3" paint-order="stroke">29</text>
+      </g>
+      <path d="M20 143H40M173 143H196" stroke="#f4d59e" stroke-width="2"/>
+      <rect width="216" height="168" filter="url(#grain)" style="mix-blend-mode:multiply"/>
+    </g>
+  </g>
+
+  <!-- Uneven cancellation ink crosses the edge of the stamp. -->
+  <g transform="translate(289 77) rotate(-9)" fill="#322828" filter="url(#ink)">
+    <g fill="none" stroke="#322828" stroke-width="3.2">
+      <circle r="67"/>
+      <circle r="61" stroke-width="1.6"/>
+      <path d="M-63-17H63M-63 17H63"/>
+      <use xlink:href="#cancel" y="-29"/>
+      <use xlink:href="#cancel" y="-14"/>
+      <use xlink:href="#cancel" y="1"/>
+      <use xlink:href="#cancel" y="16"/>
+      <use xlink:href="#cancel" y="31"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+      <text font-size="17" letter-spacing="2"><textPath xlink:href="#topArc" startOffset="50%">BORACAY</textPath></text>
+      <text y="7" font-size="19" font-family="Courier New, monospace">29 NOV 27</text>
+      <text font-size="14" letter-spacing="2"><textPath xlink:href="#bottomArc" startOffset="50%">PHILIPPINES</textPath></text>
+    </g>
+  </g>
+</svg>
