@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import looks from "./attireLooks.json";
 
 type Props = {
@@ -26,6 +26,7 @@ function LookPhoto({ look }: { look: { file: string; label: string } }) {
 
 export default function AttireMoodboard({ board, src, alt }: Props) {
   const items = looks[board];
+  const boardId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [preview, setPreview] = useState<{ index: number; below: boolean } | null>(null);
@@ -57,6 +58,22 @@ export default function AttireMoodboard({ board, src, alt }: Props) {
         <Image unoptimized src={src} alt={alt} width={1200} height={1500} />
         {/* The paths follow the original photo layers, back to front, including the paper margin. */}
         <svg viewBox="0 0 1000 1250" role="group" aria-label="Explore individual looks" fillRule="evenodd">
+          {/* Inset photos share their outline with the corresponding tap target. */}
+          {items.map(look => {
+            if (!("photo" in look) || !look.photo) return null;
+            const clipId = `${boardId}-${look.file}`;
+            return (
+              <g key={look.file} aria-hidden="true" pointerEvents="none">
+                <clipPath id={clipId}><path d={look.shape} /></clipPath>
+                <image
+                  href={`/wedding/looks/${look.file}.webp`}
+                  {...look.photo}
+                  preserveAspectRatio="xMidYMin slice"
+                  clipPath={`url(#${clipId})`}
+                />
+              </g>
+            );
+          })}
           {items.map(({ file, label, shape }, index) => (
             <path
               key={file}

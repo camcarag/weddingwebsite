@@ -584,7 +584,7 @@
   height: 100%;
   border-radius: 5%;
 }
-.attire-collage path {
+.attire-collage svg > path {
   cursor: zoom-in;
   pointer-events: fill;
   fill: transparent;

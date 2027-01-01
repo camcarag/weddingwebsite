@@ -192,24 +192,26 @@
       "shape": "M24 30L354 30L354 596L24 596Z"
     },
     {
-      "file": "suits-green",
-      "label": "Olive suit with an open-collar shirt",
-      "shape": "M479 46L479 516L591 516L580 438L573 365L599 354L601 324L569 319L568 245L554 212L570 196L574 165L574 46Z"
+      "file": "suits-stand-collar",
+      "label": "Ivory Barong Tagalog with a stand collar and vertical bands of gold embroidery",
+      "photo": {
+        "x": 478,
+        "y": 45,
+        "width": 241,
+        "height": 472
+      },
+      "shape": "M478 45H719V374L687 368L682 359L685 345L682 313L677 307Q662 296 654 303Q644 306 640 317V340Q640 355 649 351L652 373L649 382L625 394L620 399L615 448L608 464L619 484L628 486V492L647 491V501L632 517H557L548 474L503 450L505 440L510 426L513 425L518 414L511 413L514 404Q517 384 495 383Q486 382 478 386Z"
     },
     {
-      "file": "suits-sand",
-      "label": "Sand suit with a boutonnière",
-      "shape": "M574 46L574 165L570 196L554 212L568 245L569 319L601 324L599 354L573 365L580 438L591 516L714 516L707 414L700 345L685 304L694 240L690 199L690 46Z"
-    },
-    {
-      "file": "suits-blue",
-      "label": "Light blue suit with a pocket square",
-      "shape": "M690 46L690 199L694 240L685 304L700 345L707 414L714 516L847 516L832 439L843 363L830 336L849 320L853 278L841 213L820 198L820 46Z"
-    },
-    {
-      "file": "suits-cream",
-      "label": "Cream suit with a boutonnière",
-      "shape": "M820 46L820 198L841 213L853 278L849 320L830 336L843 363L832 439L847 516L956 516L956 46Z"
+      "file": "suits-floral",
+      "label": "Natural beige Barong Tagalog with a pointed collar and white floral embroidery",
+      "photo": {
+        "x": 718,
+        "y": 45,
+        "width": 238,
+        "height": 472
+      },
+      "shape": "M718 45H930L956 61V353Q945 343 922 329L920 311L915 310Q911 299 900 297Q890 295 883 304H876L868 318L829 333Q811 337 806 347L796 399Q790 430 785 492L782 504L787 517H744L736 505L732 470L737 462L741 448L739 423Q731 378 722 375L718 374Z"
     },
     {
       "file": "suits-sage",

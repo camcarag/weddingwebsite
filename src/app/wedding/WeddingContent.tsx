@@ -486,7 +486,7 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
                 <AttireMoodboard
                   board="suits"
                   src="/wedding/island-formal-men.webp"
-                  alt="Men’s Island Formal looks with pastel suits, an olive blazer with cream trousers, and embroidered Barong Tagalog shirts, including a close-up of landscape embroidery"
+                  alt="Men’s Island Formal looks with embroidered Barong Tagalog shirts in ivory and beige, pastel suits, and an olive blazer with cream trousers"
                 />
                 <p><strong>A note on footwear</strong><br />We’ll be on grass and sand, so we recommend block heels, wedges, or dressy flats. Bring sandals for dancing.</p>
               </details>
