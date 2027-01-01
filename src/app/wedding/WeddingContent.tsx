@@ -424,7 +424,6 @@ export default function WeddingContent({ onlineRsvp }: { onlineRsvp: boolean }) 
 
       <div className="mustard-linen mustard-sections">
         <div className="wedding-welcome">
-          <ScrollReveal>We can’t wait to share one of our favorite places with our favorite people.</ScrollReveal>
           <ScrollReveal>We know it’s a long journey to Boracay for many of you, but we hope you’ll join us for a little island escape in good company.</ScrollReveal>
         </div>
         <section className="embroidery-section schedule-section" id="schedule" aria-labelledby="schedule-heading">
