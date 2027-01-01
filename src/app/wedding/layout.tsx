@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import SmoothScroll from "@/components/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./wedding.css";
 
 export const metadata: Metadata = {
@@ -7,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function WeddingLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <SmoothScroll>{children}</SmoothScroll>;
 }
